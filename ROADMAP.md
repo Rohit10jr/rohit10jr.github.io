@@ -6,22 +6,30 @@ priority, not a schedule.
 ## Now
 
 **Make the project links work.** The eight entries in `src/data/profile.ts` are
-the real projects now, but six of the repositories are private, so most of the
-cards link somewhere a visitor cannot follow. Checked against GitHub on
-2026-10-28:
+the real projects. Three repositories are still private, so those cards link
+somewhere a visitor cannot follow. Checked against GitHub on 2026-12-19:
 
 | Visibility | Repositories |
 | --- | --- |
-| Public | `agent-sql-schema` (Dataline), `AgentSEO` |
-| Private | `OpenCRM`, `NanoClaw`, `agent-auto-apply`, `ai-business-consultant`, `ragfusion`, `jobnxt` |
+| Public | `OpenCRM`, `NanoClaw`, `ai-business-consultant`, `agent-sql-schema` (Dataline), `AgentSEO` |
+| Private | `agent-auto-apply` (Job Application Agent), `ragfusion` (RAG Fusion), `jobnxt` (JobNext) |
 
 Either make them public or drop the `url` on the ones staying private — a card
 without a link is better than a link that 404s. The broken links were accepted
-knowingly for now, so this is a pending decision rather than an oversight.
+knowingly while the site was unreachable; it has been live since 2026-12-19, so
+the decision now has an audience.
 
 `placeholder: true` is a separate question: it marks work still in progress,
-not repository visibility, and three entries carry it — Job Application Agent,
-AI Business Consultant and RAG Fusion. Drop it from each as the work lands.
+not repository visibility. Three entries carry it — Job Application Agent,
+AI Business Consultant and RAG Fusion — and they are **not** the same three
+that are private. Two entries disagree, and each suggests its own action:
+
+- **JobNext** is finished but private, so a working project has a broken link.
+  Nothing is gained by keeping it closed; publish it
+- **AI Business Consultant** is public but still in progress, which is fine —
+  the link works and the badge is honest
+
+Drop `placeholder: true` from each entry as that work lands.
 
 ## Next: writing
 
