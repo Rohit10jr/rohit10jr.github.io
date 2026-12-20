@@ -122,8 +122,7 @@ export function SearchPage({ onNavigate }: SearchPageProps) {
 
       {empty ? (
         <p className="search-empty">
-          Nothing matches <strong>{query.trim()}</strong>. Three posts is a
-          small haystack — try a broader word.
+          Nothing matches <strong>{query.trim()}</strong>. Try a broader word.
         </p>
       ) : (
         // An unsearched box lists everything rather than showing a blank page,
