@@ -115,15 +115,20 @@ export function isExternalLink(href: string): boolean {
   return !href.startsWith('mailto:')
 }
 
-// Every entry links its repository. Six of them are private as of this commit,
-// so those links 404 for visitors until the repositories are published — a
-// deliberate choice, since publishing is imminent and the alternative was
-// carrying the URLs in comments nobody would remember to move.
+// Every entry links its repository, and some of those repositories are
+// private, so those links 404 for visitors until they are published. That is a
+// deliberate choice: the alternative was carrying the URLs in comments nobody
+// would remember to move.
+//
+// Which ones are private changes over time, so no count is kept here — it went
+// stale once already. Check with `gh repo view Rohit10jr/<name> --json
+// visibility`, and whenever these links change, confirm every one of them
+// still resolves. ROADMAP.md holds the current list.
 //
 // `placeholder: true` is separate: it drives the in-progress badge and tracks
-// whether the work is done, not whether the repository is visible. Only the
-// three entries still being built carry it; the field is simply absent on the
-// rest rather than set to false.
+// whether the work is done, not whether the repository is visible. The field
+// is absent on the rest rather than set to false, and the two sets are not the
+// same entries.
 export const projects: Project[] = [
   {
     title: 'OpenCRM',
