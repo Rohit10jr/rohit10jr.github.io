@@ -120,10 +120,11 @@ export function isExternalLink(href: string): boolean {
 // deliberate choice: the alternative was carrying the URLs in comments nobody
 // would remember to move.
 //
-// Which ones are private changes over time, so no count is kept here — it went
-// stale once already. Check with `gh repo view Rohit10jr/<name> --json
-// visibility`, and whenever these links change, confirm every one of them
-// still resolves. ROADMAP.md holds the current list.
+// Private as of 2026-12-20: agent-auto-apply, ragfusion, jobnxt. That list is
+// dated because it has gone stale before — it lives on GitHub, not here, so
+// treat it as a snapshot rather than the truth. Re-check with
+// `gh repo view Rohit10jr/<name> --json visibility`, and whenever these links
+// change, confirm every one of them still resolves.
 //
 // `placeholder: true` is separate: it drives the in-progress badge and tracks
 // whether the work is done, not whether the repository is visible. The field
