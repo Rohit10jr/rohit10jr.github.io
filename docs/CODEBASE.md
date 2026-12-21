@@ -55,7 +55,7 @@ lightly by Rohit's instruction.
 | 3. Data layer | `site.ts`, `profile.ts`, `posts.ts`, `search.ts` | covered |
 | 4. Shell | `PageLink.tsx`, `Header.tsx`, `Footer.tsx` | covered |
 | 5. Pages | all nine, listed below | covered |
-| 6. Components | 5 of 19 done, listed below | part |
+| 6. Components | 10 of 19 done, listed below | part |
 | 7. Hooks | `useInView.ts`, `useReveal.ts` | |
 | — | `src/types/markdown.d.ts` | |
 | — | `src/styles/main.css` | light pass only |
@@ -63,13 +63,13 @@ lightly by Rohit's instruction.
 **Pages, all covered:** `AboutPage`, `HomePage`, `NotFoundPage`, `PostPage`,
 `PostsPage`, `ResumePage`, `SearchPage`, `TagPage`, `TagsPage`.
 
-**Components covered so far:** `PageLink`, `Header`, `Footer`, `TagLink`,
-`PostList`.
+**Components covered (10):** `PageLink`, `Header`, `Footer`, `TagLink`,
+`PostList`, `WorkList`, `ReadingProgress`, `BackToTop`, `PostNav`,
+`PrivateResume`.
 
-**Components remaining (14):** `BackToTop`, `BrandIcon`, `ConnectBlock`,
-`Hero`, `NotFoundArt`, `NotFoundBlock`, `OpenSource`, `PostNav`,
-`PrivateResume`, `ReadingProgress`, `Rocket`, `RocketMark`, `SayHello`,
-`WorkList`.
+**Components remaining (9):** `BrandIcon`, `ConnectBlock`, `Hero`,
+`NotFoundArt`, `NotFoundBlock`, `OpenSource`, `Rocket`, `RocketMark`,
+`SayHello`. Mostly SVG and animation, which Rohit asked to treat lightly.
 
 ## Group 1 — the boot chain
 
@@ -410,6 +410,86 @@ once Fuse has loaded. The status line is rendered into
 `role="status" aria-live="polite"` because results appearing below an input are
 otherwise silent to a screen reader. The `<form>` exists for `role="search"` and
 Enter semantics only; `onSubmit` prevents default because results follow typing.
+
+## Group 6 — components (10 of 19)
+
+### `WorkList.tsx`
+
+A numbered `<ol>` where each row is one link, so the whole row is the target
+rather than a small anchor inside a card. The map callback uses a block body
+because it computes `number` (`String(index + 1).padStart(2, '0')`) and `body`
+— a fragment held in a variable because it is rendered in **two** branches.
+
+**It already supports projects with no URL**: line 33 hides the arrow and line
+41 renders a plain `div` instead of an `<a>`. So dropping the `url` on the
+private repositories needs no code change at all, which is what makes
+`url?: string` optional rather than unused.
+
+### `ReadingProgress.tsx`
+
+`(scrollTop / (scrollHeight - clientHeight)) * 100`, guarded against a zero
+scroll range — a page that fits the viewport returns `null` rather than showing
+a bar stuck at 0%. Exposed as a real `role="progressbar"` with
+`aria-valuenow`, so a screen reader can report the percentage. Scroll listener
+is `{ passive: true }`, a promise not to call `preventDefault()` that lets the
+browser keep scrolling smoothly.
+
+### `BackToTop.tsx`
+
+```ts
+if (maxScroll < 320) { setVisible(false); return }
+const threshold = Math.min(window.innerHeight * 0.6, maxScroll * 0.4)
+```
+
+The comment records a bug already fixed: a fixed fraction of the *viewport* is
+unreachable on a page that scrolls less than that, so the button only ever
+appeared on the home page. Taking `min()` against 40% of the *available* scroll
+makes it reachable anywhere worth having it.
+
+Always in the DOM; `data-visible` and `data-firing` drive the CSS entrance and
+exhaust burst. `tabIndex={visible ? 0 : -1}` plus `aria-hidden` keeps it out of
+the tab order while invisible. Respects `prefers-reduced-motion` by skipping the
+burst and using `behavior: 'auto'`.
+
+### `PostNav.tsx`
+
+`posts` is newest-first, so `index + 1` is **older** and `index - 1` is
+**newer**. Labelled by date, not array order: "Previous post" is the older one.
+The doc comment notes `steipete.me` labels by array order, which puts "Previous"
+on the more recent post — deliberately not copied, because for chronological
+content a reader expects previous to mean earlier.
+
+Returns `null` when the slug is not found, and again when there is nothing
+either side. The `<span aria-hidden="true" />` placeholder holds the grid column
+so a lone "Next" stays pinned right.
+
+### `PrivateResume.tsx`
+
+The only cryptography in the codebase, all of it native `crypto.subtle` with no
+dependency. `private/cv.html` → `scripts/encrypt-cv.mjs` → `public/cv.enc`, a
+JSON payload of `{ v, iterations, salt, iv, ct }`; only the encrypted file is
+committed and the passphrase is never in the repo.
+
+Decryption is three steps: `importKey` turns the typed password into key
+material, `deriveKey` stretches it with PBKDF2 (deliberate slowness, making
+brute force expensive — `iterations` and `salt` come from the file, so the
+encrypting script sets the cost), then `decrypt` with AES-GCM.
+
+**AES-GCM is what makes the UX honest.** It is authenticated encryption, so a
+wrong password makes `decrypt` *throw* rather than return plausible rubbish —
+which is why the catch can confidently say "Incorrect password" without
+inspecting the output.
+
+A four-state machine (`locked | unlocking | unlocked | error`) drives the whole
+component, with `unlocked` returning an entirely different tree. Network failure
+and decryption failure are reported separately, which matters: conflating them
+would blame the password when the server was down. `setPassword('')` on success
+so it does not linger in state; `cache: 'no-store'` so the file is never stale.
+
+**It is obscurity, not access control.** `cv.enc` is publicly downloadable and
+can be attacked offline indefinitely; PBKDF2's iteration count is the only thing
+making that slow. Reasonable for a CV shared with recruiters, but not the same
+as a server refusing to serve the file.
 
 ## Decision: keep the hand-rolled router
 
