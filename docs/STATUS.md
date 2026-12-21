@@ -118,25 +118,6 @@ Known candidates:
   since `vite.config.ts` is not type-checked there is nothing to catch it
   first. Worth a line in the file's own doc comment, which explains why it
   exists but not what it must remain
-- **The theme toggle does not persist, and the first paint can flash.** The
-  only real user-visible defect found so far, and one fix covers both halves.
-
-  Nothing stores the choice — `grep localStorage|sessionStorage src/` returns
-  nothing. `getInitialTheme()` in `App.tsx` reads
-  `matchMedia('(prefers-color-scheme: dark)')` on every load, so switching to
-  dark on a light OS reverts on the next refresh. A toggle that forgets is not
-  really a toggle.
-
-  Separately, the `useEffect` that writes `document.documentElement.dataset.theme`
-  runs *after* the first paint, so `<html>` briefly carries no `data-theme` and
-  `:root` (line 89 of `main.css`, the light tokens) applies — a dark-mode
-  visitor gets a flash of light theme on every load.
-
-  The fix is three pieces: read `localStorage` in `getInitialTheme` with the
-  media query as fallback, write to it in the toggle, and set `data-theme` from
-  an inline script in `index.html` *before* React boots. That last piece is what
-  removes the flash, and `index.html` already runs exactly that kind of pre-boot
-  script for `spa-redirect`.
 - **Add Prettier.** Two files are formatted against the house style —
   `src/pages/AboutPage.tsx` and `src/components/OpenSource.tsx` use double-quoted
   imports and trailing semicolons, where the other 36 use single quotes and no
@@ -144,31 +125,6 @@ Known candidates:
   `package.json`, so nothing enforces either style and this will recur. Adding
   Prettier with `singleQuote: true` and `semi: false` matches the existing
   majority and turns the two outliers into a one-command fix
-- **The GitHub activity chart has no fallback.** `AboutPage` renders
-  `https://ghchart.rshah.org/Rohit10jr` directly — the only external runtime
-  dependency on the site. If that service is down or slow, the section shows a
-  broken-image icon under a "GitHub Activity" heading. It already has
-  `loading="lazy"` and explicit dimensions, so layout does not shift.
-
-  Minimal fix: an `onError` handler that hides the `<img>` only, keeping the
-  body text and the "Follow me on GitHub" link, which remain useful without the
-  chart. Hiding the whole section would lose those. Worth noting every visitor's
-  browser also makes a request to that third party.
-- **Two dead ids in `Header.tsx`.** `id="menu"` on the `<ul>` and
-  `id="theme-toggle"` on the button are referenced nowhere — not in `src/`, not
-  as CSS selectors, not by `aria-controls` or `getElementById`. The CSS styles
-  both by class. They are leftovers from the pre-React static site, where a
-  vanilla script would have grabbed `#menu` to toggle a hamburger. Harmless but
-  misleading: an id implies something reaches for it, and `id="menu"` in
-  particular reads as evidence of a mobile menu that does not exist — the
-  responsive behaviour is pure CSS
-- **The active-nav condition is written twice** in `Header.tsx`, as
-  `currentPath === item.path` for both `ariaCurrent` and the `active` class.
-  Both are needed — `aria-current` for assistive tech, the class for styling —
-  but a `const isCurrent` inside the map would state the condition once
-- **`title` and `aria-label` disagree on the theme toggle.** The title is the
-  static "Toggle theme" while the label is dynamic "Switch to dark theme", so a
-  hovering user and a screen reader get different answers to the same question
 - **`onNavigate` is threaded by hand through 12 component signatures**
   (74 mentions across `src/`). `Header`, `PostList`, `TagLink`, `PostNav`,
   `NotFoundBlock` and seven pages all declare the prop, and most only pass it

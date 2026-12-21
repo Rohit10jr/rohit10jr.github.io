@@ -1,8 +1,13 @@
+import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ConnectBlock } from "../components/ConnectBlock";
 import { profile } from "../data/profile";
 
 export function AboutPage() {
+  // The chart is served by a third party. If it fails, drop only the image:
+  // the text and the GitHub link below it are still worth showing.
+  const [chartFailed, setChartFailed] = useState(false);
+
   return (
     <article className="page-shell about-page minimal-about">
       <header className="about-title">
@@ -31,13 +36,16 @@ export function AboutPage() {
         aria-labelledby="github-activity-title"
       >
         <h2 id="github-activity-title">GitHub Activity</h2>
-        <img
-          src={profile.about.githubActivity.chartSrc}
-          alt={profile.about.githubActivity.chartAlt}
-          loading="lazy"
-          width="840"
-          height="140"
-        />
+        {!chartFailed && (
+          <img
+            src={profile.about.githubActivity.chartSrc}
+            alt={profile.about.githubActivity.chartAlt}
+            loading="lazy"
+            width="840"
+            height="140"
+            onError={() => setChartFailed(true)}
+          />
+        )}
         <p>{profile.about.githubActivity.body}</p>
         <p>
           <a

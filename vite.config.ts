@@ -208,6 +208,8 @@ function markdownPosts(): Plugin {
       return html
         .replace(/%SITE_TITLE%/g, SITE.title)
         .replace(/%SITE_DESCRIPTION%/g, SITE.description)
+        .replace(/%SITE_NAME%/g, SITE.name)
+        .replace(/%SITE_URL%/g, SITE.url)
     },
 
     configureServer(server) {
