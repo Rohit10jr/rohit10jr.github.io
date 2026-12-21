@@ -63,31 +63,8 @@ work would need anyway.
    `ROADMAP.md` under **Now** and is kept nowhere else — it has gone stale
    three times from being written in more than one place. Verify with
    `gh repo view Rohit10jr/<name> --json visibility` before acting on it.
-2. **Whether to hide the writing section.** See below.
-3. **The CV** (`private/cv.html`, gitignored) reads as addressed to one
+2. **The CV** (`private/cv.html`, gitignored) reads as addressed to one
    employer, which is wrong for a page anyone with the passphrase can open.
-
-## Plan: hiding the writing section
-
-The original idea was to comment out the blog code and uncomment it once
-several posts exist. Fourteen files under `src/` touch posts, so commenting
-across them leaves dead code that rots, unused imports, and a risky
-reinstatement later.
-
-**Recommended instead:** set `draft: true` on the two stub posts. That flag
-already removes a post from the listing, the tag counts, search and the feed,
-and it needs no new code. Reinstating is one word per file.
-
-Keep `open-source-is-the-best-source` visible. It is finished, and because the
-site only became reachable on 2026-12-19, nobody has read it yet. One strong
-post reads as a start; an empty Writing section reads as abandoned.
-
-**If the whole section must go**, use a single `SHOW_WRITING` flag in
-`src/data/site.ts` rather than comments — it would drop the Posts nav item,
-route `/posts`, `/tags` and `/search` to the 404 page, hide the home page's
-Writing section, and stop the build emitting `rss.xml`. Tags, search and RSS
-must go with it; all three read from posts, so leaving them reachable
-advertises exactly what is being hidden.
 
 ## Plan: comprehension and cleanup
 

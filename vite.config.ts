@@ -4,7 +4,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import matter from 'gray-matter'
 import { marked } from 'marked'
-import { SITE } from './src/data/site'
+import { SHOW_WRITING, SITE } from './src/data/site'
 
 const REQUIRED = ['title', 'date', 'summary'] as const
 
@@ -195,6 +195,11 @@ function markdownPosts(): Plugin {
     },
 
     generateBundle() {
+      // No feed while the writing section is switched off.
+      if (!SHOW_WRITING) {
+        return
+      }
+
       this.emitFile({
         type: 'asset',
         fileName: 'rss.xml',
@@ -205,7 +210,12 @@ function markdownPosts(): Plugin {
     // generateBundle does not run under `vite dev`, so the feed is served from
     // disk there instead. Same parse, same filter.
     transformIndexHtml(html) {
-      return html
+      // The feed's autodiscovery link goes with the feed.
+      const page = SHOW_WRITING
+        ? html
+        : html.replace(/\s*<!-- writing:start -->[\s\S]*?<!-- writing:end -->/, '')
+
+      return page
         .replace(/%SITE_TITLE%/g, SITE.title)
         .replace(/%SITE_DESCRIPTION%/g, SITE.description)
         .replace(/%SITE_NAME%/g, SITE.name)
@@ -213,6 +223,10 @@ function markdownPosts(): Plugin {
     },
 
     configureServer(server) {
+      if (!SHOW_WRITING) {
+        return
+      }
+
       server.middlewares.use('/rss.xml', async (_request, response, next) => {
         try {
           response.setHeader('Content-Type', 'application/rss+xml')

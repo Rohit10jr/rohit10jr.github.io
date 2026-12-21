@@ -8,6 +8,17 @@ import { profile } from './profile'
  * changing a tagline left the tab, the search result and the feed each
  * claiming something different, silently.
  */
+/**
+ * The writing section's single switch. While false the site is Home, About
+ * and Resume only: the Posts nav item and the home page's Writing section are
+ * not rendered, /posts, /tags, /search and everything under them resolve to
+ * the 404 page, and the build emits no rss.xml and no feed link in the HTML.
+ * The posts themselves stay in src/content/posts untouched.
+ *
+ * Flip to true once there are a few real posts. Nothing else needs changing.
+ */
+export const SHOW_WRITING = false
+
 export const SITE = {
   name: profile.name,
   title: `${profile.name} — Engineer`,

@@ -33,6 +33,18 @@ Drop `placeholder: true` from each entry as that work lands.
 
 ## Next: writing
 
+**The whole section is switched off for now.** Decided 2026-12-21: until a few
+real posts exist the site is Home, About and Resume only. `SHOW_WRITING` in
+`src/data/site.ts` is the one switch — while false the Posts nav item and the
+home page's Writing section are not rendered, `/posts`, `/tags`, `/search` and
+everything under them resolve to the 404 page, and the build emits no `rss.xml`
+and no feed link. Tags, search and the feed go with it because all three read
+from posts. Everything below is still built and comes back by setting the flag
+to `true`; nothing else needs changing.
+
+One thing the flag does not do: post bodies are still in the JS bundle, because
+the pages are still imported. Nothing links to them, but they are not secret.
+
 **1. Real posts.** One is written and published:
 `open-source-is-the-best-source`. Two stubs remain, both marked
 `placeholder: true`, which drives the badge in the UI and keeps them out of the
