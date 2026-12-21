@@ -113,7 +113,4 @@ Detail is in `STATUS.md`; in short:
 1. Three project repositories are private, so those cards 404 for visitors.
    Publish them, or drop the `url` — `WorkList` already renders a URL-less entry
    as a plain row, so that needs no code change.
-2. Whether to hide the writing section. The recommendation is `draft: true` on
-   the two stub posts rather than commenting out code, which would touch
-   fourteen files.
-3. The CV reads as addressed to one employer and wants a neutral pass.
+2. The CV reads as addressed to one employer and wants a neutral pass.

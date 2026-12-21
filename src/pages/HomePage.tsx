@@ -7,6 +7,7 @@ import { SayHello } from '../components/SayHello'
 import { WorkList } from '../components/WorkList'
 import { projects } from '../data/profile'
 import { posts } from '../data/posts'
+import { SHOW_WRITING } from '../data/site'
 import type { RoutePath } from '../routes'
 
 type HomePageProps = {
@@ -27,16 +28,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       <OpenSource />
 
-      <section className="section" aria-labelledby="posts-preview-title">
-        <div className="section-heading preview-heading">
-          <h2 id="posts-preview-title">Writing</h2>
-          <PageLink className="text-link" to="/posts" onNavigate={onNavigate}>
-            All posts
-            <ArrowRight aria-hidden="true" size={17} />
-          </PageLink>
-        </div>
-        <PostList posts={posts.slice(0, 3)} onNavigate={onNavigate} />
-      </section>
+      {SHOW_WRITING && (
+        <section className="section" aria-labelledby="posts-preview-title">
+          <div className="section-heading preview-heading">
+            <h2 id="posts-preview-title">Writing</h2>
+            <PageLink className="text-link" to="/posts" onNavigate={onNavigate}>
+              All posts
+              <ArrowRight aria-hidden="true" size={17} />
+            </PageLink>
+          </div>
+          <PostList posts={posts.slice(0, 3)} onNavigate={onNavigate} />
+        </section>
+      )}
 
       <SayHello />
     </>

@@ -23,9 +23,20 @@ import {
 
 type Theme = 'light' | 'dark'
 
+// Shared with the pre-paint script in index.html.
+const THEME_KEY = 'theme'
+
 function getInitialTheme(): Theme {
   if (typeof window === 'undefined') {
     return 'light'
+  }
+
+  // The inline script in index.html has already resolved stored choice vs OS
+  // preference; trust it so the two can never disagree.
+  const stamped = document.documentElement.dataset.theme
+
+  if (stamped === 'light' || stamped === 'dark') {
+    return stamped
   }
 
   return window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -69,6 +80,20 @@ export function App() {
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
 
+  // Only an explicit toggle is stored, so a visitor who never touches it keeps
+  // following their OS setting.
+  function toggleTheme() {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+
+    try {
+      localStorage.setItem(THEME_KEY, next)
+    } catch {
+      // Storage can be blocked; the toggle still works for this visit.
+    }
+
+    setTheme(next)
+  }
+
   function navigate(path: RoutePath) {
     if (window.location.pathname !== path) {
       window.history.pushState({}, '', path)
@@ -83,9 +108,7 @@ export function App() {
       <Header
         currentPath={route}
         theme={theme}
-        onThemeToggle={() =>
-          setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
-        }
+        onThemeToggle={toggleTheme}
         onRouteNavigate={navigate}
       />
       <main id="main" className="page-main">

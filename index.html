@@ -8,13 +8,47 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- Replaced at build and dev time from src/data/site.ts. -->
     <meta name="description" content="%SITE_DESCRIPTION%" />
+    <!-- Link previews. Crawlers do not run the app, so these describe the
+         site as a whole whichever path was shared. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="%SITE_NAME%" />
+    <meta property="og:title" content="%SITE_TITLE%" />
+    <meta property="og:description" content="%SITE_DESCRIPTION%" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="%SITE_NAME% — I build products end to end that hold up." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- writing:start -->
     <link
       rel="alternate"
       type="application/rss+xml"
       title="%SITE_TITLE%"
       href="/rss.xml"
     />
+    <!-- writing:end -->
     <title>%SITE_TITLE%</title>
+    <script>
+      // Set the theme before first paint so a dark-mode visitor never sees a
+      // flash of the light tokens. App.tsx reads the same key.
+      ;(() => {
+        let stored = null
+
+        try {
+          stored = localStorage.getItem('theme')
+        } catch {
+          // Storage can be blocked; fall through to the OS preference.
+        }
+
+        document.documentElement.dataset.theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+      })()
+    </script>
     <script>
       ;(() => {
         const redirectPath = sessionStorage.getItem('spa-redirect')

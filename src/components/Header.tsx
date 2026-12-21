@@ -14,6 +14,8 @@ export function Header({
   onThemeToggle,
   onRouteNavigate,
 }: HeaderProps) {
+  const themeLabel = `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`
+
   return (
     <header className="header">
       <a className="skip-link" href="#main">
@@ -26,32 +28,33 @@ export function Header({
           </PageLink>
         </div>
 
-        <ul id="menu" className="menu">
-          {routeItems.map((item) => (
-            <li key={item.path}>
-              <PageLink
-                to={item.path}
-                onNavigate={onRouteNavigate}
-                ariaCurrent={currentPath === item.path ? 'page' : undefined}
-              >
-                <span
-                  className={currentPath === item.path ? 'active' : undefined}
+        <ul className="menu">
+          {routeItems.map((item) => {
+            const isCurrent = currentPath === item.path
+
+            return (
+              <li key={item.path}>
+                <PageLink
+                  to={item.path}
+                  onNavigate={onRouteNavigate}
+                  ariaCurrent={isCurrent ? 'page' : undefined}
                 >
-                  {item.label}
-                </span>
-              </PageLink>
-            </li>
-          ))}
+                  <span className={isCurrent ? 'active' : undefined}>
+                    {item.label}
+                  </span>
+                </PageLink>
+              </li>
+            )
+          })}
         </ul>
 
         <div className="logo-switches">
           <button
-            id="theme-toggle"
             className="theme-toggle"
             type="button"
             onClick={onThemeToggle}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            title="Toggle theme"
+            aria-label={themeLabel}
+            title={themeLabel}
           >
             <svg
               className="moon"

@@ -1,4 +1,4 @@
-import { SITE } from './data/site'
+import { SHOW_WRITING, SITE } from './data/site'
 
 export type RoutePath =
   | '/'
@@ -20,8 +20,19 @@ export const routeItems: RouteItem[] = [
   { path: '/', label: 'Home' },
   { path: '/about', label: 'About' },
   { path: '/resume', label: 'Resume' },
-  { path: '/posts', label: 'Posts' },
+  ...(SHOW_WRITING ? [{ path: '/posts', label: 'Posts' } as const] : []),
 ]
+
+/** Every route that exists only to serve the writing section. */
+function isWritingRoute(path: string): boolean {
+  return (
+    path === '/search' ||
+    path === '/posts' ||
+    path === '/tags' ||
+    path.startsWith('/posts/') ||
+    path.startsWith('/tags/')
+  )
+}
 
 // Derived rather than written out, so the name appears once.
 const TITLES: Record<string, string> = {
@@ -64,6 +75,12 @@ export function normalizeRoute(pathname: string): RoutePath {
 
   if (trimmed === '' || trimmed === '/index.html') {
     return '/'
+  }
+
+  // With writing switched off these are unknown paths like any other, so a
+  // bookmarked post or a guessed /search cannot reach what the nav has hidden.
+  if (!SHOW_WRITING && isWritingRoute(trimmed)) {
+    return '/404'
   }
 
   if (trimmed in TITLES) {
