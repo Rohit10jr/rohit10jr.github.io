@@ -28,6 +28,3 @@ assets-source
 
 # Private CV source - never commit the plaintext
 private/
-
-# Working notes and codebase walkthrough - local reference, not part of the site
-docs/
