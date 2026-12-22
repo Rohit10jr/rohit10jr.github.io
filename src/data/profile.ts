@@ -92,9 +92,10 @@ export type OpenSourceProject = {
 }
 
 /**
- * Upstream projects with merged work. Links point at the repository, not at a
- * fork here and not at individual pull requests — the section says where the
- * work landed, and GitHub's own activity page carries the detail.
+ * Upstream projects with contributed work, merged in all but the case noted
+ * below. Links point at the repository, not at a fork here and not at
+ * individual pull requests — the section says where the work landed, and
+ * GitHub's own activity page carries the detail.
  */
 export const openSource = {
   projects: [
@@ -106,6 +107,10 @@ export const openSource = {
     { name: 'Django-CRM', url: 'https://github.com/Django-CRM/Django-CRM' },
     { name: 'RAGFlow', url: 'https://github.com/infiniflow/ragflow' },
     { name: "Google's ADK docs", url: 'https://github.com/google/adk-docs' },
+    // The one entry whose pull request was still open when it was added
+    // (2026-12-22), which is why the note under the list says "contributed to
+    // and merged into" rather than "merged into" alone.
+    { name: 'Frappe CRM', url: 'https://github.com/frappe/crm' },
   ] satisfies OpenSourceProject[],
   activityUrl: 'https://github.com/Rohit10jr',
 }

@@ -60,11 +60,6 @@ work would need anyway.
 
 1. **The CV** (`private/cv.html`, gitignored) reads as addressed to one
    employer, which is wrong for a page anyone with the passphrase can open.
-2. **The open-source list and the CV disagree.** The site lists Django,
-   Django REST Framework, Django-CRM, RAGFlow and Google's ADK docs. The CV
-   lists DjangoCRM, LangGraph, Django REST Framework and Google's ADK — no
-   Django or RAGFlow, and LangGraph instead. Settle which contributions are
-   merged and make both say the same.
 
 One note for later, not a decision: when QueryN's two repositories are merged,
 the frontend's `package.json` is still named `@nao/frontend`.

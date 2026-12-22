@@ -41,8 +41,8 @@ export function OpenSource() {
       </ul>
 
       <p className="oss-note">
-        Fixes and corrections merged into open source projects, full record in
-        my{" "}
+        Fixes and corrections contributed to and merged into open source
+        projects, full record in my{" "}
         <a
           className="prose-link"
           href={openSource.activityUrl}
