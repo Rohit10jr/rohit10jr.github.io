@@ -1859,14 +1859,24 @@ one link per row ---- */
   padding: 26px 4px;
   color: inherit;
   text-decoration: none;
-  transition:
-    background-color 300ms ease,
-    padding-inline 300ms ease;
+  transition: background-color 300ms ease;
 }
 
 a.work-row:hover {
   background: var(--surface);
-  padding-inline: 12px 4px;
+}
+
+/* The hover nudge slides the text with a transform, not with padding. Padding
+   narrowed the text column by a few pixels, so a description that only just
+   fitted its lines re-wrapped and the row grew taller under the pointer. */
+.work-number,
+.work-info {
+  transition: transform 300ms ease;
+}
+
+a.work-row:hover .work-number,
+a.work-row:hover .work-info {
+  transform: translateX(8px);
 }
 
 .work-number {
