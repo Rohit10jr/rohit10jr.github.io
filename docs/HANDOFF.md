@@ -108,6 +108,4 @@ first; the check costs one command and the retraction costs trust.
 
 ## Open decisions waiting on Rohit
 
-Detail is in `STATUS.md`; in short:
-
-1. The CV reads as addressed to one employer and wants a neutral pass.
+None at the moment. `STATUS.md` is where a new one would be recorded.

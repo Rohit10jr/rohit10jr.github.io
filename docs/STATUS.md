@@ -58,8 +58,7 @@ work would need anyway.
 
 ## Waiting on a decision
 
-1. **The CV** (`private/cv.html`, gitignored) reads as addressed to one
-   employer, which is wrong for a page anyone with the passphrase can open.
+Nothing at the moment.
 
 One note for later, not a decision: when QueryN's two repositories are merged,
 the frontend's `package.json` is still named `@nao/frontend`.

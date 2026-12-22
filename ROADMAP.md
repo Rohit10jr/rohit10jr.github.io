@@ -193,6 +193,3 @@ real, or the archive passes roughly thirty posts.
 
 - `⌘K` to open search from anywhere, the one thing a modal buys that a page
   does not
-- Resume: the CV source in `private/cv.html` is written for a specific
-  application. It reads as a CV addressed to one employer, which is wrong for a
-  page anyone with the passphrase can open. Worth a neutral pass
