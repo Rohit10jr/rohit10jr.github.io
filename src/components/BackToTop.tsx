@@ -38,7 +38,9 @@ export function BackToTop() {
   }, [])
 
   function handleClick() {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
 
     if (!reduced) {
       setFiring(true)

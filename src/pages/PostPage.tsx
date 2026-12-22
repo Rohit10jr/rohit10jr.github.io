@@ -29,7 +29,11 @@ export function PostPage({ slug, onNavigate }: PostPageProps) {
   return (
     <article className="page-shell post-page">
       <ReadingProgress key={post.slug} />
-      <PageLink className="text-link post-back" to="/posts" onNavigate={onNavigate}>
+      <PageLink
+        className="text-link post-back"
+        to="/posts"
+        onNavigate={onNavigate}
+      >
         <ArrowLeft aria-hidden="true" size={17} />
         All posts
       </PageLink>

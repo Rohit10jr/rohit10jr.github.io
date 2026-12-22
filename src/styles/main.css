@@ -1,11 +1,11 @@
 @font-face {
-  font-family: "Space Grotesk";
+  font-family: 'Space Grotesk';
   font-style: normal;
   /* The files carry the typeface's full 300-700 variable range; declaring a
      narrower one only made the browser clamp requests outside it. */
   font-weight: 300 700;
   font-display: swap;
-  src: url("/fonts/space-grotesk-latin-ext.woff2") format("woff2");
+  src: url('/fonts/space-grotesk-latin-ext.woff2') format('woff2');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
     U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -13,13 +13,13 @@
 }
 
 @font-face {
-  font-family: "Space Grotesk";
+  font-family: 'Space Grotesk';
   font-style: normal;
   /* The files carry the typeface's full 300-700 variable range; declaring a
      narrower one only made the browser clamp requests outside it. */
   font-weight: 300 700;
   font-display: swap;
-  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
@@ -27,11 +27,11 @@
 }
 
 @font-face {
-  font-family: "Atkinson Hyperlegible";
+  font-family: 'Atkinson Hyperlegible';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/atkinson-400-latin-ext.woff2") format("woff2");
+  src: url('/fonts/atkinson-400-latin-ext.woff2') format('woff2');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
     U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -39,11 +39,11 @@
 }
 
 @font-face {
-  font-family: "Atkinson Hyperlegible";
+  font-family: 'Atkinson Hyperlegible';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/atkinson-400-latin.woff2") format("woff2");
+  src: url('/fonts/atkinson-400-latin.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
@@ -51,11 +51,11 @@
 }
 
 @font-face {
-  font-family: "Atkinson Hyperlegible";
+  font-family: 'Atkinson Hyperlegible';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/atkinson-700-latin-ext.woff2") format("woff2");
+  src: url('/fonts/atkinson-700-latin-ext.woff2') format('woff2');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
     U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -63,11 +63,11 @@
 }
 
 @font-face {
-  font-family: "Atkinson Hyperlegible";
+  font-family: 'Atkinson Hyperlegible';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/atkinson-700-latin.woff2") format("woff2");
+  src: url('/fonts/atkinson-700-latin.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
@@ -75,11 +75,11 @@
 }
 
 @font-face {
-  font-family: "Nothing You Could Do";
+  font-family: 'Nothing You Could Do';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/nothing-you-could-do-latin.woff2") format("woff2");
+  src: url('/fonts/nothing-you-could-do-latin.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
@@ -112,19 +112,19 @@
   --gap: 24px;
   --radius: 8px;
   --font-sans:
-    "Atkinson Hyperlegible", Atkinson, ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
+    'Atkinson Hyperlegible', Atkinson, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', sans-serif;
   /* Georgia leads rather than Charter. Charter is not self-hosted, so it only
      ever appeared for the few visitors who happen to have it installed, and
      everyone else got Georgia — naming it first made the resume look like it
      was set in a face the site never loads. Self-hosting it was the other
      option and not worth ~40KB for three heading levels on a gated page. */
-  --font-serif: Georgia, "Times New Roman", Charter, serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-serif: Georgia, 'Times New Roman', Charter, serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --font-display:
-    "Space Grotesk", "Atkinson Hyperlegible", ui-sans-serif, system-ui,
+    'Space Grotesk', 'Atkinson Hyperlegible', ui-sans-serif, system-ui,
     sans-serif;
-  --font-logo: "Nothing You Could Do", cursive;
+  --font-logo: 'Nothing You Could Do', cursive;
   font-family: var(--font-sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -132,7 +132,7 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   color-scheme: dark;
   --bg: #1d1e20;
   --surface: #2b2c30;
@@ -216,7 +216,7 @@ so the footer sits at the bottom of the
 }
 
 body::before {
-  content: "";
+  content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -507,15 +507,15 @@ li {
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
-[data-theme="light"] .moon,
-[data-theme="dark"] .sun {
+[data-theme='light'] .moon,
+[data-theme='dark'] .sun {
   opacity: 1;
   filter: blur(0px);
   transform: scale(1);
 }
 
-[data-theme="dark"] .moon,
-[data-theme="light"] .sun {
+[data-theme='dark'] .moon,
+[data-theme='light'] .sun {
   opacity: 0;
   filter: blur(4px);
   pointer-events: none;
@@ -767,12 +767,12 @@ but flows inside a sentence: stays inline
    The length of the flight comes from --rocket-launch, which Rocket.tsx sets
    from the same constant its timer uses, so the two cannot drift apart. */
 
-.rocket-wrap[data-launching="true"] .rocket {
+.rocket-wrap[data-launching='true'] .rocket {
   /* Each keyframe sets its own easing; linear is only the fallback. */
   animation: rocket-liftoff var(--rocket-launch, 2.6s) linear;
 }
 
-.rocket-wrap[data-launching="true"] .rocket-exhaust {
+.rocket-wrap[data-launching='true'] .rocket-exhaust {
   animation: rocket-burn var(--rocket-launch, 2.6s) ease-out;
 }
 
@@ -824,18 +824,18 @@ but flows inside a sentence: stays inline
   transform-origin: 137px 240px;
 }
 
-.rocket-wrap[data-launching="true"] .rocket-leg-left {
+.rocket-wrap[data-launching='true'] .rocket-leg-left {
   animation: rocket-leg-stow-left var(--rocket-launch, 2.6s) ease-in-out;
 }
 
-.rocket-wrap[data-launching="true"] .rocket-leg-right {
+.rocket-wrap[data-launching='true'] .rocket-leg-right {
   animation: rocket-leg-stow-right var(--rocket-launch, 2.6s) ease-in-out;
 }
 
 /* The foot pad swings up with its leg, where it would stick out from the hull
    as a stray tick, so it fades with the strut. */
-.rocket-wrap[data-launching="true"] .rocket-foot,
-.rocket-wrap[data-launching="true"] .rocket-strut {
+.rocket-wrap[data-launching='true'] .rocket-foot,
+.rocket-wrap[data-launching='true'] .rocket-strut {
   animation: rocket-strut-stow var(--rocket-launch, 2.6s) ease-in-out;
 }
 
@@ -1042,14 +1042,14 @@ but flows inside a sentence: stays inline
 }
 
 /* Looping work stops once the hero is off screen. */
-.rocket-wrap[data-animate="pause"] .rocket-float,
-.rocket-wrap[data-animate="pause"] .rocket-flame {
+.rocket-wrap[data-animate='pause'] .rocket-float,
+.rocket-wrap[data-animate='pause'] .rocket-flame {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rocket-wrap[data-launching="true"] .rocket,
-  .rocket-wrap[data-launching="true"] .rocket-exhaust,
+  .rocket-wrap[data-launching='true'] .rocket,
+  .rocket-wrap[data-launching='true'] .rocket-exhaust,
   .rocket-draw,
   .rocket-flame,
   .rocket-float {
@@ -1506,7 +1506,7 @@ so the hierarchy
 }
 
 .plain-list li::before {
-  content: "-";
+  content: '-';
   position: absolute;
   left: 0;
   color: var(--ink);
@@ -1985,7 +1985,7 @@ a.work-row:hover .work-arrow {
     border-color 160ms ease;
 }
 
-.back-to-top[data-visible="true"] {
+.back-to-top[data-visible='true'] {
   opacity: 1;
   transform: none;
   visibility: visible;
@@ -2012,11 +2012,11 @@ a.work-row:hover .work-arrow {
 }
 
 /* Brief burst as the page scrolls back up. */
-.back-to-top[data-firing="true"] .rocket-mark {
+.back-to-top[data-firing='true'] .rocket-mark {
   animation: rocket-launch 600ms ease-out;
 }
 
-.back-to-top[data-firing="true"] .rocket-mark-exhaust {
+.back-to-top[data-firing='true'] .rocket-mark-exhaust {
   opacity: 1;
 }
 
@@ -2196,7 +2196,7 @@ a.work-row:hover .work-arrow {
 
 /* The app always stamps data-theme, so match it directly rather than using
    :not([data-theme='light']), which would flash stars before hydration. */
-:root[data-theme="dark"] .star-field {
+:root[data-theme='dark'] .star-field {
   display: block;
 }
 
@@ -2260,7 +2260,7 @@ a.work-row:hover .work-arrow {
   }
 }
 
-.rocket-stage[data-animate="pause"] .star {
+.rocket-stage[data-animate='pause'] .star {
   animation-play-state: paused;
 }
 
@@ -2611,7 +2611,9 @@ no rule beneath it. */
   flex-shrink: 0;
   margin-top: 18px;
   color: var(--muted);
-  transition: transform 300ms ease, color 300ms ease;
+  transition:
+    transform 300ms ease,
+    color 300ms ease;
 }
 
 .post-nav-link:hover .post-nav-title,

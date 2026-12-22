@@ -28,7 +28,9 @@ async function prompt(question) {
   // hide typed characters
   const onData = (char) => {
     if (['\n', '\r', '\u0004'].includes(char.toString())) return
-    process.stdout.write('\u001b[2K\u001b[200D' + question + '*'.repeat(rl.line.length))
+    process.stdout.write(
+      '\u001b[2K\u001b[200D' + question + '*'.repeat(rl.line.length),
+    )
   }
   process.stdin.on('data', onData)
   try {
@@ -42,7 +44,11 @@ async function prompt(question) {
 
 async function deriveKey(password, salt) {
   const material = await crypto.subtle.importKey(
-    'raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'],
+    'raw',
+    new TextEncoder().encode(password),
+    'PBKDF2',
+    false,
+    ['deriveKey'],
   )
   return crypto.subtle.deriveKey(
     { name: 'PBKDF2', salt, iterations: ITERATIONS, hash: 'SHA-256' },
@@ -56,7 +62,9 @@ async function deriveKey(password, salt) {
 const b64 = (buf) => Buffer.from(buf).toString('base64')
 
 async function main() {
-  const source = resolve(arg('source', process.env.CV_SOURCE ?? 'private/cv.html'))
+  const source = resolve(
+    arg('source', process.env.CV_SOURCE ?? 'private/cv.html'),
+  )
 
   let html
   try {
@@ -69,8 +77,12 @@ async function main() {
 
   const password = process.env.CV_PASSWORD ?? (await prompt('CV passphrase: '))
   if (!password || password.length < 12) {
-    console.error('Refusing to encrypt: passphrase must be at least 12 characters.')
-    console.error('This file is public once pushed and can be attacked offline forever.')
+    console.error(
+      'Refusing to encrypt: passphrase must be at least 12 characters.',
+    )
+    console.error(
+      'This file is public once pushed and can be attacked offline forever.',
+    )
     process.exit(1)
   }
 
@@ -78,7 +90,9 @@ async function main() {
   const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES))
   const key = await deriveKey(password, salt)
   const ct = await crypto.subtle.encrypt(
-    { name: 'AES-GCM', iv }, key, new TextEncoder().encode(html),
+    { name: 'AES-GCM', iv },
+    key,
+    new TextEncoder().encode(html),
   )
 
   const payload = {
@@ -94,8 +108,10 @@ async function main() {
   await mkdir(dirname(OUTPUT), { recursive: true })
   await writeFile(OUTPUT, JSON.stringify(payload), 'utf8')
 
-  console.log(`Encrypted ${(html.length / 1024).toFixed(1)} KB -> ${OUTPUT} ` +
-              `(${(JSON.stringify(payload).length / 1024).toFixed(1)} KB)`)
+  console.log(
+    `Encrypted ${(html.length / 1024).toFixed(1)} KB -> ${OUTPUT} ` +
+      `(${(JSON.stringify(payload).length / 1024).toFixed(1)} KB)`,
+  )
 }
 
 main()

@@ -19,7 +19,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
     <>
       <Hero />
 
-      <section id="work" className="section work-section" aria-labelledby="work-title">
+      <section
+        id="work"
+        className="section work-section"
+        aria-labelledby="work-title"
+      >
         <div className="section-heading">
           <h2 id="work-title">Selected work</h2>
         </div>

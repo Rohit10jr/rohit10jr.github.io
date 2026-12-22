@@ -8,7 +8,11 @@ type PostListProps = {
   onNavigate: (path: RoutePath) => void
 }
 
-export function PostList({ posts, compact = false, onNavigate }: PostListProps) {
+export function PostList({
+  posts,
+  compact = false,
+  onNavigate,
+}: PostListProps) {
   return (
     <div className={compact ? 'post-list compact' : 'post-list'}>
       {posts.map((post) => (

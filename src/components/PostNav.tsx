@@ -38,7 +38,11 @@ export function PostNav({ slug, onNavigate }: PostNavProps) {
           to={`/posts/${older.slug}`}
           onNavigate={onNavigate}
         >
-          <ChevronLeft className="post-nav-chevron" aria-hidden="true" size={18} />
+          <ChevronLeft
+            className="post-nav-chevron"
+            aria-hidden="true"
+            size={18}
+          />
           <span className="post-nav-text">
             <span className="post-nav-label">Previous post</span>
             <span className="post-nav-title">{older.title}</span>
@@ -59,7 +63,11 @@ export function PostNav({ slug, onNavigate }: PostNavProps) {
             <span className="post-nav-label">Next post</span>
             <span className="post-nav-title">{newer.title}</span>
           </span>
-          <ChevronRight className="post-nav-chevron" aria-hidden="true" size={18} />
+          <ChevronRight
+            className="post-nav-chevron"
+            aria-hidden="true"
+            size={18}
+          />
         </PageLink>
       )}
     </nav>

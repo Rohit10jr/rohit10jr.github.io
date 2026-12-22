@@ -31,7 +31,11 @@ export function WorkList({ projects }: WorkListProps) {
               </span>
             </span>
             {project.url && (
-              <ArrowUpRight className="work-arrow" aria-hidden="true" size={18} />
+              <ArrowUpRight
+                className="work-arrow"
+                aria-hidden="true"
+                size={18}
+              />
             )}
           </>
         )

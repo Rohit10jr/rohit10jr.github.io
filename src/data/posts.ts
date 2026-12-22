@@ -28,9 +28,7 @@ export const posts: Post[] = Object.entries(modules)
   // fallback matched what already happened, but only because the sort is
   // stable and the glob happens to enumerate alphabetically; stating it here
   // means the order no longer depends on the bundler.
-  .sort(
-    (a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug),
-  )
+  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 
 export type Tag = {
   slug: string

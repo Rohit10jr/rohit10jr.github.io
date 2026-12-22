@@ -99,7 +99,11 @@ export function PrivateResume() {
       <div className="cv-unlocked">
         <h2 className="visually-hidden">Resume</h2>
         <nav className="resume-toolbar" aria-label="Resume actions">
-          <button className="resume-print" type="button" onClick={() => window.print()}>
+          <button
+            className="resume-print"
+            type="button"
+            onClick={() => window.print()}
+          >
             <Printer aria-hidden="true" size={14} />
             Print
           </button>
@@ -145,7 +149,12 @@ export function PrivateResume() {
             )}
           </button>
         </div>
-        <p className="cv-message" id="cv-message" role="status" aria-live="polite">
+        <p
+          className="cv-message"
+          id="cv-message"
+          role="status"
+          aria-live="polite"
+        >
           {message}
         </p>
       </form>

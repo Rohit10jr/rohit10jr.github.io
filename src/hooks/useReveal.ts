@@ -17,7 +17,9 @@ export function useReveal<T extends HTMLElement>() {
     }
 
     const items = container.querySelectorAll('.reveal')
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
 
     if (reduced || typeof IntersectionObserver === 'undefined') {
       items.forEach((item) => item.classList.add('is-visible'))

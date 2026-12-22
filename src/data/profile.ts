@@ -182,8 +182,7 @@ export const projects: Project[] = [
   },
   {
     title: 'AgentSEO',
-    description:
-      'Self-hostable tool that plans SEO content and drafts posts.',
+    description: 'Self-hostable tool that plans SEO content and drafts posts.',
     meta: 'Django · Redis · Stimulus JS',
     url: 'https://github.com/Rohit10jr/AgentSEO',
   },

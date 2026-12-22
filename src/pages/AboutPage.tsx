@@ -1,12 +1,12 @@
-import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { ConnectBlock } from "../components/ConnectBlock";
-import { profile } from "../data/profile";
+import { useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
+import { ConnectBlock } from '../components/ConnectBlock'
+import { profile } from '../data/profile'
 
 export function AboutPage() {
   // The chart is served by a third party. If it fails, drop only the image:
   // the text and the GitHub link below it are still worth showing.
-  const [chartFailed, setChartFailed] = useState(false);
+  const [chartFailed, setChartFailed] = useState(false)
 
   return (
     <article className="page-shell about-page minimal-about">
@@ -56,7 +56,7 @@ export function AboutPage() {
           >
             {profile.about.githubActivity.linkLabel}
             <ArrowUpRight aria-hidden="true" size={17} />
-          </a>{" "}
+          </a>{' '}
           {profile.about.githubActivity.linkTail}
         </p>
       </section>
@@ -66,5 +66,5 @@ export function AboutPage() {
         body={profile.about.connect.body}
       />
     </article>
-  );
+  )
 }
