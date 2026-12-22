@@ -92,22 +92,19 @@ named, not recalled.
      still named `@nao/frontend`
 2. **Rename JobNext to JobNxt.** One `title` in `profile.ts`, and two mentions
    in `ROADMAP.md` under **Now**.
-3. **Remove the RAG Fusion card.** Dropped for now. Its repository is private,
-   so this also clears one of the links that 404; take `ragfusion` out of the
-   visibility table in `ROADMAP.md` at the same time.
-4. **JitLink is not on the site.** If it is added: the repository is private,
+3. **JitLink is not on the site.** If it is added: the repository is private,
    so leave `url` off — `WorkList` renders a URL-less entry as a plain row. Its
    README describes it as a bio page plus DM automation for Instagram creators,
    on Django 5.2 and Django Ninja, PostgreSQL, Celery with Redis, and Meta's
    Graph API, with a React and TypeScript dashboard.
-5. **In-progress badges.** As Rohit described them on 2026-12-22: OpenCRM,
+4. **In-progress badges.** As Rohit described them on 2026-12-22: OpenCRM,
    JitLink and QueryN are done (UI updates still going on the first two, and
    QueryN's two repositories still to merge); Job Application Agent and
-   NanoClaw are still in progress. On the site only Job Application Agent,
-   AI Business Consultant and RAG Fusion carry `placeholder: true`, so NanoClaw
-   shows no badge. Decide whether the badges should follow the real state or
+   NanoClaw are still in progress. On the site only Job Application Agent and
+   AI Business Consultant carry `placeholder: true`, so NanoClaw shows no
+   badge. Decide whether the badges should follow the real state or
    come off.
-6. **The open-source list and the CV disagree.** The site lists Django,
+5. **The open-source list and the CV disagree.** The site lists Django,
    Django REST Framework, Django-CRM, RAGFlow and Google's ADK docs. The CV
    lists DjangoCRM, LangGraph, Django REST Framework and Google's ADK — no
    Django or RAGFlow, and LangGraph instead. Settle which contributions are

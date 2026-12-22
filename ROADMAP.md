@@ -5,14 +5,14 @@ priority, not a schedule.
 
 ## Now
 
-**Make the project links work.** The eight entries in `src/data/profile.ts` are
-the real projects. Three repositories are still private, so those cards link
+**Make the project links work.** The seven entries in `src/data/profile.ts` are
+the real projects. Two repositories are still private, so those cards link
 somewhere a visitor cannot follow. Checked against GitHub on 2026-12-19:
 
 | Visibility | Repositories |
 | --- | --- |
 | Public | `OpenCRM`, `NanoClaw`, `ai-business-consultant`, `agent-sql-schema` (Dataline), `AgentSEO` |
-| Private | `agent-auto-apply` (Job Application Agent), `ragfusion` (RAG Fusion), `jobnxt` (JobNext) |
+| Private | `agent-auto-apply` (Job Application Agent), `jobnxt` (JobNext) |
 
 Either make them public or drop the `url` on the ones staying private — a card
 without a link is better than a link that 404s. The broken links were accepted
@@ -20,9 +20,9 @@ knowingly while the site was unreachable; it has been live since 2026-12-19, so
 the decision now has an audience.
 
 `placeholder: true` is a separate question: it marks work still in progress,
-not repository visibility. Three entries carry it — Job Application Agent,
-AI Business Consultant and RAG Fusion — and they are **not** the same three
-that are private. Two entries disagree, and each suggests its own action:
+not repository visibility. Two entries carry it — Job Application Agent and
+AI Business Consultant — and they are **not** the same two that are private.
+Two entries disagree, and each suggests its own action:
 
 - **JobNext** is finished but private, so a working project has a broken link.
   Nothing is gained by keeping it closed; publish it
@@ -30,6 +30,10 @@ that are private. Two entries disagree, and each suggests its own action:
   the link works and the badge is honest
 
 Drop `placeholder: true` from each entry as that work lands.
+
+RAG Fusion was taken off the list on 2026-12-22: the project is on hold, and
+its repository (`ragfusion`) is private, so the card was also a dead link. Put
+the entry back in `profile.ts` when the work resumes.
 
 ## Next: writing
 

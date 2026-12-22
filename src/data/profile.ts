@@ -120,7 +120,7 @@ export function isExternalLink(href: string): boolean {
 // deliberate choice: the alternative was carrying the URLs in comments nobody
 // would remember to move.
 //
-// Private as of 2026-12-20: agent-auto-apply, ragfusion, jobnxt. That list is
+// Private as of 2026-12-20: agent-auto-apply, jobnxt. That list is
 // dated because it has gone stale before — it lives on GitHub, not here, so
 // treat it as a snapshot rather than the truth. Re-check with
 // `gh repo view Rohit10jr/<name> --json visibility`, and whenever these links
@@ -159,14 +159,6 @@ export const projects: Project[] = [
       'Agent system that works an engagement in stages — scoping, discovery, ranked hypotheses, investigation, synthesis and review — with a calibration loop and a guard that keeps client data out of the repository.',
     meta: 'Python · Agents',
     url: 'https://github.com/Rohit10jr/ai-business-consultant',
-    placeholder: true,
-  },
-  {
-    title: 'RAG Fusion',
-    description:
-      'Retrieval pipeline built around deep document understanding, producing citation-backed answers across mixed formats.',
-    meta: 'Python · Embeddings · RAG',
-    url: 'https://github.com/Rohit10jr/ragfusion',
     placeholder: true,
   },
   {
