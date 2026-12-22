@@ -809,7 +809,7 @@ but flows inside a sentence: stays inline
    The legs swing up against the hull as the rocket leaves and come back down
    before it settles. Each rotates about its hinge on the hull; view-box makes
    the origin read in the drawing's own units, so it must match the hinge
-   coordinates in rocketDesigns.tsx. The strut cannot follow a rigid swing, so
+   coordinates in Rocket.tsx. The strut cannot follow a rigid swing, so
    it fades out of the way instead. */
 
 .rocket-leg {
