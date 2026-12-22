@@ -27,7 +27,7 @@ export const ROCKET_DESIGNS: RocketDesign[] = [
   {
     id: 'classic',
     name: 'Classic',
-    note: 'The one on the home page today.',
+    note: 'The original drawing.',
     exhaust: (
       <>
         <path className="rocket-flame rocket-flame-1" pathLength="1" d="M92 282 C 88 300, 94 314, 90 330" />
@@ -173,7 +173,7 @@ export const ROCKET_DESIGNS: RocketDesign[] = [
   {
     id: 'lander',
     name: 'Lander',
-    note: 'Modern booster with grid fins, and landing legs that fold away in flight.',
+    note: 'On the home page. Grid fins, and landing legs that fold away in flight.',
     exhaust: (
       <>
         <path className="rocket-flame rocket-flame-1" pathLength="1" d="M94 264 C 91 280, 96 294, 93 308" />

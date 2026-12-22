@@ -20,7 +20,7 @@ export function RocketScene({ design }: { design?: RocketDesignId }) {
     >
       <StarField />
       <div className="hero-art">
-        <Rocket stars={false} design={design} />
+        <Rocket design={design} />
       </div>
     </div>
   )

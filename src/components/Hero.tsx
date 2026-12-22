@@ -1,5 +1,5 @@
 import { profile } from '../data/profile'
-import { Rocket } from './Rocket'
+import { RocketScene } from './RocketScene'
 
 export function Hero() {
   const { hero } = profile
@@ -44,9 +44,7 @@ export function Hero() {
         </p>
       </div>
 
-      <div className="hero-art">
-        <Rocket />
-      </div>
+      <RocketScene design="lander" />
     </section>
   )
 }
