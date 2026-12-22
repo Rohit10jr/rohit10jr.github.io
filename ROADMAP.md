@@ -120,34 +120,32 @@ Done. The hero carries an inline SVG rocket, animated with CSS
 `stroke-dashoffset` and static under `prefers-reduced-motion`, with a compact
 variant reused by the back-to-top button and the 404 page.
 
-**In progress, on a workbench.** `/rocket` shows the rocket alone, reached by
-URL and absent from the nav, so the drawing can be changed away from the home
-page. Added 2026-12-22 with the first change made there: the dark-theme stars
-are a separate layer behind the rocket (`StarField`, composed in
-`RocketScene`) and twinkle, each on its own range, speed and starting point.
+**The home page rocket is the Lander, on a star layer of its own**
+(2026-12-22). `Hero` renders `RocketScene`, which puts `StarField` behind the
+rocket as a separate layer, so in the dark theme the stars stay put while the
+rocket lifts on hover or flies off on launch. Before this they were dots inside
+the rocket's own SVG and left with it. Most stars are four-pointed sparks that
+twinkle, each on its own range, speed and starting point; a few faint dots
+change brightness only.
 
-The reason for the separate layer: on the home page the stars are dots inside
-the rocket's own SVG, so they lift with it on hover and leave with it on
-launch. The home page still uses that version. Moving it over is one line —
-render `RocketScene` in `Hero` in place of `Rocket` — once the design on the
-workbench is settled.
+The Lander was widened before it was chosen, because at its first width it
+read as a missile. Its landing legs fold up against the hull during a launch
+and come back down before it settles: each leg is a group rotated about its
+hinge, timed to happen while the rocket is still in frame.
 
-The workbench now shows five candidate drawings side by side — Classic (the
-current one), Dart, Bulb, Heavy and Lander — each launchable on its own patch
-of sky. They live in `src/components/rocketDesigns.tsx` and share one canvas
-and one set of class names, so `Rocket` takes any of them through its `design`
-prop. Choosing one for the home page is `<Rocket design="…" />` in `Hero`.
+On narrow screens the rocket is now centred rather than at the left edge. The
+star layout keeps the middle of the stage clear for the unfilled hull, so a
+rocket at the side would sit on top of the stars.
 
-**Lander is the one chosen for the home page** (2026-12-22). It was widened
-first, because at its original width it read as a missile, and given three
-engine bells, a fairing joint, an interstage band and a larger window. Its
-landing legs fold up against the hull during a launch and come back down
-before it settles: each leg is a group rotated about its hinge, timed to
-happen while the rocket is still in frame.
+**`/rocket` is the workbench.** Reached by URL and absent from the nav, it
+shows every candidate drawing side by side — Classic (the original), Dart,
+Bulb, Heavy and Lander — each launchable on its own patch of sky. They live in
+`src/components/rocketDesigns.tsx` and share one canvas and one set of class
+names, so `Rocket` takes any of them through its `design` prop. Changing the
+home page's rocket is the `design` on `RocketScene` in `Hero`.
 
-The stars were retuned the same day: most are now four-pointed sparks, which
-are the ones that read as twinkling, and the few remaining dots change
-brightness without visibly growing.
+The back-to-top button, the 404 page and the favicon-sized `RocketMark` still
+use the Classic silhouette.
 
 ## Better search
 

@@ -2142,22 +2142,6 @@ a.work-row:hover .work-arrow {
   max-width: 46ch;
 }
 
-/* ---- Dark mode: a few stars behind the hero rocket ---- */
-
-.hero-stars {
-  display: none;
-}
-
-/* The app always stamps data-theme, so match it directly rather than using
-   :not([data-theme='light']), which would flash stars before hydration. */
-:root[data-theme="dark"] .hero-stars {
-  display: block;
-}
-
-.hero-stars circle {
-  fill: currentColor;
-}
-
 /* ---- Rocket workbench (/rocket) -------------------------------------------
    The rocket on a stage with the sky as its own layer. The stage does the
    clipping, so on launch the rocket leaves through the stars instead of
@@ -2185,6 +2169,26 @@ a.work-row:hover .work-arrow {
   justify-self: center;
 }
 
+/* On the home page the stage is the hero's right-hand column, as tall as the
+   hero itself, so the rocket has the whole column to leave through. */
+.hero-section .rocket-stage {
+  align-self: stretch;
+  min-height: 0;
+  /* Room for the crouch and the hover lift where the stage is only as tall as
+     the rocket, which is the case on narrow screens. */
+  overflow-clip-margin: 30px;
+}
+
+.hero-section .rocket-stage .hero-art {
+  /* Keeps the drawing level with the headline, as before. */
+  margin-bottom: 40px;
+}
+
+/* On narrow screens the hero is one column and the rocket used to sit at its
+   left edge. It is centred now: the star layout keeps the middle of the stage
+   clear for the unfilled hull, and a rocket parked at the side would sit on
+   top of the stars instead. */
+
 .star-field {
   display: none;
   position: absolute;
@@ -2194,7 +2198,8 @@ a.work-row:hover .work-arrow {
   pointer-events: none;
 }
 
-/* Matched on the stamped attribute for the same reason as .hero-stars. */
+/* The app always stamps data-theme, so match it directly rather than using
+   :not([data-theme='light']), which would flash stars before hydration. */
 :root[data-theme="dark"] .star-field {
   display: block;
 }
