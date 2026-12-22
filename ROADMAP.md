@@ -28,6 +28,16 @@ QueryN and its card corrected — the backend is Django REST Framework with
 LangGraph, not FastAPI, and Snowflake is not a supported source. JitLink was
 added.
 
+Two cards were changed on Rohit's word later that day, not from the
+repositories. OpenCRM's tag line names React and TypeScript, though its `main`
+branch still held a Vue frontend with the React work on side branches; AgentSEO's
+names Stimulus JS in place of Docker, which the repository still ships. Recheck
+OpenCRM once the React frontend is merged.
+
+The open-source list follows the resume's order too: Django-CRM and Frappe CRM
+first, then the rest. Frappe CRM's pull requests were all still open on
+2026-12-22.
+
 `placeholder: true` is a separate question: it marks work still in progress,
 not repository visibility, and drives the in-progress badge. No entry carries
 it now. Rohit took the badge off Job Application Agent and AI Business

@@ -98,20 +98,22 @@ export type OpenSourceProject = {
  * GitHub's own activity page carries the detail.
  */
 export const openSource = {
+  // Ordered the way the resume orders them: the two CRMs, where the fixes are
+  // to application code, then the rest by how well known the project is.
   projects: [
+    { name: 'Django-CRM', url: 'https://github.com/Django-CRM/Django-CRM' },
+    // The one entry whose pull requests were still open when it was added
+    // (2026-12-22), which is why the note under the list says "contributed to
+    // and merged into" rather than "merged into" alone.
+    { name: 'Frappe CRM', url: 'https://github.com/frappe/crm' },
     { name: 'Django', url: 'https://github.com/django/django' },
     {
       name: 'Django REST Framework',
       url: 'https://github.com/encode/django-rest-framework',
     },
-    { name: 'Django-CRM', url: 'https://github.com/Django-CRM/Django-CRM' },
-    { name: 'RAGFlow', url: 'https://github.com/infiniflow/ragflow' },
-    { name: "Google's ADK docs", url: 'https://github.com/google/adk-docs' },
     { name: 'LangGraph', url: 'https://github.com/langchain-ai/langgraph' },
-    // The one entry whose pull request was still open when it was added
-    // (2026-12-22), which is why the note under the list says "contributed to
-    // and merged into" rather than "merged into" alone.
-    { name: 'Frappe CRM', url: 'https://github.com/frappe/crm' },
+    { name: "Google's ADK docs", url: 'https://github.com/google/adk-docs' },
+    { name: 'RAGFlow', url: 'https://github.com/infiniflow/ragflow' },
   ] satisfies OpenSourceProject[],
   activityUrl: 'https://github.com/Rohit10jr',
 }
