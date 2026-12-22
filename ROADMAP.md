@@ -29,8 +29,10 @@ LangGraph, not FastAPI, and Snowflake is not a supported source. JitLink was
 added.
 
 `placeholder: true` is a separate question: it marks work still in progress,
-not repository visibility. Two entries carry it — Job Application Agent and
-AI Business Consultant. Drop it from each entry as that work lands.
+not repository visibility, and drives the in-progress badge. No entry carries
+it now. Rohit took the badge off Job Application Agent and AI Business
+Consultant on 2026-12-22, knowing both are still being built, and will explain
+their state if asked. Do not put it back as a correction.
 
 RAG Fusion has been commented out of the list since 2026-12-22: the project is
 on hold. The entry is still in `profile.ts`; uncomment it when the work is

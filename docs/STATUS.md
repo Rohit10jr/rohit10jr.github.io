@@ -60,13 +60,7 @@ work would need anyway.
 
 1. **The CV** (`private/cv.html`, gitignored) reads as addressed to one
    employer, which is wrong for a page anyone with the passphrase can open.
-2. **In-progress badges.** As Rohit described the projects on 2026-12-22:
-   OpenCRM, JitLink and QueryN are done (UI updates still going on the first
-   two, and QueryN's two repositories still to merge); Job Application Agent
-   and NanoClaw are still in progress. On the site only Job Application Agent
-   and AI Business Consultant carry `placeholder: true`, so NanoClaw shows no
-   badge. Decide whether the badges should follow the real state or come off.
-3. **The open-source list and the CV disagree.** The site lists Django,
+2. **The open-source list and the CV disagree.** The site lists Django,
    Django REST Framework, Django-CRM, RAGFlow and Google's ADK docs. The CV
    lists DjangoCRM, LangGraph, Django REST Framework and Google's ADK — no
    Django or RAGFlow, and LangGraph instead. Settle which contributions are

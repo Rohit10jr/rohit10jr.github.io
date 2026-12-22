@@ -127,9 +127,10 @@ export function isExternalLink(href: string): boolean {
 // change, confirm every one of them still resolves.
 //
 // `placeholder: true` is separate: it drives the in-progress badge and tracks
-// whether the work is done, not whether the repository is visible. The field
-// is absent on the rest rather than set to false, and the two sets are not the
-// same entries.
+// whether the work is done, not whether the repository is visible. No entry
+// carries it at the moment: the badges on Job Application Agent and
+// AI Business Consultant were taken off on 2026-12-22, by choice, while both
+// are still being built. The field and the badge remain for future entries.
 //
 // The first six are in the same order as the resume, so the two read as one
 // story. The entries after them appear on the site only.
@@ -161,7 +162,6 @@ export const projects: Project[] = [
     description:
       'Agent that reads a profile, finds roles worth applying for, and handles the application on the user’s behalf.',
     meta: 'Agents · Automation',
-    placeholder: true,
   },
   {
     // Points at the backend; the frontend lives in data-agent-frontend until
@@ -192,7 +192,6 @@ export const projects: Project[] = [
       'Agent system that works an engagement in stages — scoping, discovery, ranked hypotheses, investigation, synthesis and review — with a calibration loop and a guard that keeps client data out of the repository.',
     meta: 'Python · Agents',
     url: 'https://github.com/Rohit10jr/ai-business-consultant',
-    placeholder: true,
   },
   // On hold since 2026-12-22, so it is commented out rather than deleted.
   // Uncomment when the work is finished. The repository (ragfusion) was
