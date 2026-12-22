@@ -31,9 +31,10 @@ Two entries disagree, and each suggests its own action:
 
 Drop `placeholder: true` from each entry as that work lands.
 
-RAG Fusion was taken off the list on 2026-12-22: the project is on hold, and
-its repository (`ragfusion`) is private, so the card was also a dead link. Put
-the entry back in `profile.ts` when the work resumes.
+RAG Fusion has been commented out of the list since 2026-12-22: the project is
+on hold, and its repository (`ragfusion`) is private, so the card was also a
+dead link. The entry is still in `profile.ts`; uncomment it when the work is
+finished.
 
 ## Next: writing
 

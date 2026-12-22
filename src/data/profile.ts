@@ -161,6 +161,17 @@ export const projects: Project[] = [
     url: 'https://github.com/Rohit10jr/ai-business-consultant',
     placeholder: true,
   },
+  // On hold since 2026-12-22, so it is commented out rather than deleted.
+  // Uncomment when the work is finished. The repository (ragfusion) was
+  // private when this was written, so check the link resolves first.
+  // {
+  //   title: 'RAG Fusion',
+  //   description:
+  //     'Retrieval pipeline built around deep document understanding, producing citation-backed answers across mixed formats.',
+  //   meta: 'Python · Embeddings · RAG',
+  //   url: 'https://github.com/Rohit10jr/ragfusion',
+  //   placeholder: true,
+  // },
   {
     // Points at the backend; the frontend lives in data-agent-frontend until
     // the two are merged.
