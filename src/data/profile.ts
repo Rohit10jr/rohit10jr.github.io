@@ -29,13 +29,13 @@ export const profile = {
     headlineTail: 'that',
     headlineAccent: 'hold up.',
     summary:
-      'Software engineer, exploring and building full-stack products and agent systems to understand them.',
+      'Software engineer, exploring and building full-stack products and agent systems.',
     summaryLink: 'Say hello.',
   },
   sayHello: {
     lead: 'Say',
     accent: 'hello.',
-    availability: 'Open to full-stack and agent-related work.',
+    availability: 'Have something to build? Let’s build together.',
   },
   aboutImage: {
     src: '/assets/rohit-kedar.webp',
