@@ -43,23 +43,23 @@ export const profile = {
   },
   about: {
     paragraphs: [
-      'I am a software engineer in India, building full-stack products, backend systems, and agent-powered workflows.',
-      'Mostly I am chasing the forefront of technology and AI. I build things to understand them, and the exploring is the point.',
-      'Most of my work is Python, with React and TypeScript on top. Lately that has meant going deeper on scalable backend architecture, cloud infrastructure, and agent-based systems.',
+      'I’m a software engineer in Chennai, building full-stack products, backend systems and agent-powered workflows.',
+      'I build things to understand them, and the exploring is the point. Lately that has meant full-stack products and AI agents, most of them built in the open.',
+      'Most of my work is Python and Django, with React and TypeScript on the frontend. I also fix things upstream when I find them, with changes merged into several open-source projects.',
       'Progress beats perfection. I would rather ship a clear increment, take the feedback, and improve from there.',
       'Away from the keyboard it is usually the gym, a long walk, a book or a film. That photo is from the Kedarkantha summit.',
     ],
     githubActivity: {
       chartSrc: 'https://ghchart.rshah.org/Rohit10jr',
       chartAlt: 'Rohit10jr GitHub contribution activity chart',
-      body: 'I build what I am curious about and leave the source code open.',
+      body: 'I build what I am curious about and keep most of it open.',
       linkLabel: 'Follow me on GitHub',
       linkHref: 'https://github.com/Rohit10jr',
       linkTail: 'to catch new projects as they land.',
     },
     connect: {
       title: 'Stay connected',
-      body: 'If you’d like to connect or have questions about my work, feel free to reach out through any of the links below.',
+      body: 'Have something to build, or a question about my work? Reach out through any of the links below.',
     },
   },
   socialLinks: [
