@@ -144,8 +144,8 @@ export const projects: Project[] = [
   {
     title: 'OpenCRM',
     description:
-      'Open-source CRM on Django REST Framework, with a React and TypeScript frontend. Multi-tenancy through PostgreSQL row-level security, JWT auth, and a REST surface across leads, accounts, opportunities and invoices.',
-    meta: 'Django REST · PostgreSQL · React',
+      'Open-source CRM on Django REST Framework. Multi-tenancy through PostgreSQL row-level security, JWT auth, and a REST surface across leads, accounts, opportunities and invoices.',
+    meta: 'Django REST · PostgreSQL · React · TypeScript',
     url: 'https://github.com/Rohit10jr/OpenCRM',
   },
   {
@@ -181,8 +181,8 @@ export const projects: Project[] = [
   {
     title: 'AgentSEO',
     description:
-      'Self-hostable tool that plans SEO content and drafts posts, with a Stimulus frontend.',
-    meta: 'Django · Redis · Stimulus',
+      'Self-hostable tool that plans SEO content and drafts posts.',
+    meta: 'Django · Redis · Stimulus JS',
     url: 'https://github.com/Rohit10jr/AgentSEO',
   },
   {
