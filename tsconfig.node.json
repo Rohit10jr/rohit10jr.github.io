@@ -1,0 +1,26 @@
+{
+  // Type-checks the build config, which runs in Node and so needs Node's
+  // types, not the browser's. Anything vite.config.ts imports from src/ is
+  // checked here too, without the DOM: that is what keeps src/data/site.ts
+  // free of browser code.
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "esnext",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["vite.config.ts"]
+}

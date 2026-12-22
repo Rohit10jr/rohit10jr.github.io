@@ -7,6 +7,11 @@ import { profile } from './profile'
  * index.html, routes.ts and vite.config.ts, with nothing keeping them in step —
  * changing a tagline left the tab, the search result and the feed each
  * claiming something different, silently.
+ *
+ * This file must stay plain data: no DOM, no React, no `window`. The build
+ * config imports it to fill the HTML placeholders and the RSS channel, so it
+ * runs in Node as well as the browser. `tsconfig.node.json` checks it without
+ * the DOM types, so browser code here fails the build.
  */
 /**
  * The writing section's single switch. While false the site is Home, About
@@ -25,4 +30,4 @@ export const SITE = {
   description: `Portfolio for ${profile.name}, an engineer based in ${profile.location}.`,
   url: 'https://rohit10jr.github.io',
   language: 'en',
-}
+} as const

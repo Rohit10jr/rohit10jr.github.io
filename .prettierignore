@@ -1,0 +1,8 @@
+# Prettier formats the code. Prose, generated files and the encrypted resume
+# are left as written.
+dist
+private
+public
+package-lock.json
+*.md
+index.html

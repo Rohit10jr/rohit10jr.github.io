@@ -2,13 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { PostList } from '../components/PostList'
 import { posts, type Post } from '../data/posts'
-import { searchPosts } from '../data/search'
+import { MIN_QUERY, searchPosts } from '../data/search'
 import type { RoutePath } from '../routes'
 
 type SearchPageProps = { onNavigate: (path: RoutePath) => void }
-
-/** Matches Fuse's `minMatchCharLength`, so one stray letter searches nothing. */
-const MIN_QUERY = 2
 
 /** Long enough that typing a word runs one search instead of one per letter. */
 const DEBOUNCE_MS = 120
@@ -86,7 +83,11 @@ export function SearchPage({ onNavigate }: SearchPageProps) {
       </header>
 
       {/* No submit: results follow the typing, so Enter has nothing to do. */}
-      <form className="search-form" role="search" onSubmit={(event) => event.preventDefault()}>
+      <form
+        className="search-form"
+        role="search"
+        onSubmit={(event) => event.preventDefault()}
+      >
         <Search className="search-icon" aria-hidden="true" size={20} />
         <input
           ref={inputRef}

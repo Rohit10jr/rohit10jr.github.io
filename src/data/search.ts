@@ -1,4 +1,12 @@
+import type Fuse from 'fuse.js'
 import { posts, type Post } from './posts'
+
+/**
+ * The shortest query worth searching. One number for the page's guard, this
+ * file's guard and Fuse's own minimum, so a single stray letter searches
+ * nothing and lights up nothing.
+ */
+export const MIN_QUERY = 2
 
 /**
  * What Fuse actually matches against. The post itself carries rendered HTML,
@@ -54,13 +62,7 @@ function plainText(html: string): string {
     .trim()
 }
 
-/**
- * `posts` is already filtered to non-drafts, which is the right set: search
- * should find whatever a visitor can browse. Note this differs from the RSS
- * feed, which also drops placeholders — a feed pushes into subscribers'
- * readers, where a stub does not belong, while a placeholder post is on the
- * site and findable by every other route.
- */
+/** Fuse returns the documents it matched; this turns them back into posts. */
 const bySlug = new Map(posts.map((post) => [post.slug, post]))
 
 /**
@@ -68,9 +70,7 @@ const bySlug = new Map(posts.map((post) => [post.slug, post]))
  * is still in flight: storing the promise rather than the result means two
  * quick keystrokes cannot start two imports of Fuse.
  */
-let indexPromise: Promise<{
-  search: (query: string) => { item: SearchDoc }[]
-}> | null = null
+let indexPromise: Promise<Fuse<SearchDoc>> | null = null
 
 function loadIndex() {
   if (!indexPromise) {
@@ -95,7 +95,7 @@ function loadIndex() {
         // on, `location` and `distance` have no effect and are left unset.
         ignoreLocation: true,
         // So a single stray letter does not light up every post.
-        minMatchCharLength: 2,
+        minMatchCharLength: MIN_QUERY,
       })
     })
   }
@@ -107,11 +107,17 @@ function loadIndex() {
  * Resolves to whole posts rather than the documents Fuse matched, so results
  * render through the same `PostList` as every other listing. Fuse keeps its
  * own relevance order, which the lookup preserves.
+ *
+ * `posts` is already filtered to non-drafts, which is the right set: search
+ * should find whatever a visitor can browse. Note this differs from the RSS
+ * feed, which also drops placeholders — a feed pushes into subscribers'
+ * readers, where a stub does not belong, while a placeholder post is on the
+ * site and findable by every other route.
  */
 export async function searchPosts(query: string): Promise<Post[]> {
   const trimmed = query.trim()
 
-  if (trimmed.length < 2) {
+  if (trimmed.length < MIN_QUERY) {
     return []
   }
 

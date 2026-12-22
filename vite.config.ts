@@ -207,13 +207,14 @@ function markdownPosts(): Plugin {
       })
     },
 
-    // generateBundle does not run under `vite dev`, so the feed is served from
-    // disk there instead. Same parse, same filter.
     transformIndexHtml(html) {
       // The feed's autodiscovery link goes with the feed.
       const page = SHOW_WRITING
         ? html
-        : html.replace(/\s*<!-- writing:start -->[\s\S]*?<!-- writing:end -->/, '')
+        : html.replace(
+            /\s*<!-- writing:start -->[\s\S]*?<!-- writing:end -->/,
+            '',
+          )
 
       return page
         .replace(/%SITE_TITLE%/g, SITE.title)
@@ -222,6 +223,8 @@ function markdownPosts(): Plugin {
         .replace(/%SITE_URL%/g, SITE.url)
     },
 
+    // generateBundle does not run under `vite dev`, so the feed is served from
+    // disk there instead. Same parse, same filter.
     configureServer(server) {
       if (!SHOW_WRITING) {
         return
