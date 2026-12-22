@@ -2129,53 +2129,96 @@ a.work-row:hover .work-arrow {
     infinite;
 }
 
-/* Uneven on purpose: a quick rise, a dip, a second smaller peak, then a long
-   fade. A plain there-and-back pulse reads as a blinking light. */
+/* Dots: brightness only, with the faintest swell. They are the quiet depth
+   behind the sparks, and when they also grew they read as blobs pulsing. */
 @keyframes star-twinkle {
   0%,
   100% {
     opacity: var(--star-low);
-    transform: scale(0.7);
+    transform: scale(0.92);
   }
-  35% {
+  40% {
     opacity: var(--star-high);
-    transform: scale(1.15);
+    transform: scale(1.04);
   }
-  50% {
+  60% {
     opacity: calc((var(--star-low) + var(--star-high)) / 2);
-    transform: scale(0.9);
-  }
-  62% {
-    opacity: calc(var(--star-high) * 0.85);
-    transform: scale(1.05);
+    transform: scale(0.98);
   }
 }
 
-/* Sparks stay nearly dark for most of the cycle, then flare and turn a little,
-   so the eye catches one now and then rather than all of them all the time. */
+/* Sparks are the twinkle. Uneven on purpose: a flare, a dip, a second smaller
+   glint, then a rest. A plain there-and-back pulse reads as a blinking light.
+   The quarter turn is what makes the points seem to catch the light. */
 .star-spark {
   animation-name: star-flare;
 }
 
 @keyframes star-flare {
   0%,
-  55%,
   100% {
     opacity: var(--star-low);
-    transform: scale(0.35) rotate(0deg);
+    transform: scale(0.45) rotate(0deg);
   }
-  72% {
+  22% {
     opacity: var(--star-high);
     transform: scale(1) rotate(45deg);
   }
-  80% {
-    opacity: calc(var(--star-high) * 0.6);
-    transform: scale(0.75) rotate(45deg);
+  34% {
+    opacity: calc(var(--star-high) * 0.45);
+    transform: scale(0.65) rotate(45deg);
   }
-  88% {
-    opacity: var(--star-high);
-    transform: scale(0.95) rotate(45deg);
+  46% {
+    opacity: calc(var(--star-high) * 0.9);
+    transform: scale(0.9) rotate(90deg);
   }
+  70% {
+    opacity: var(--star-low);
+    transform: scale(0.45) rotate(90deg);
+  }
+}
+
+/* The workbench lays the candidate rockets out side by side, each on a small
+   stage of its own so every one can be launched without leaving its card. */
+.rocket-gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.rocket-card {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.rocket-card .rocket-stage {
+  min-height: 400px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.rocket-card .hero-art {
+  width: min(100%, 150px);
+}
+
+.rocket-card figcaption {
+  display: grid;
+  gap: 2px;
+}
+
+.rocket-card-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.rocket-card-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .rocket-stage[data-animate="pause"] .star {

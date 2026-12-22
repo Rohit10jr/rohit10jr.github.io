@@ -22,23 +22,25 @@ type Star = {
 // The middle third is left empty at rocket height: the rocket rests there and
 // its hull is an unfilled outline, so a star behind it would show through.
 const STARS: Star[] = [
-  { x: 7.0, y: 12.1, size: 2.2, low: 0.25, high: 0.9, duration: 3.4, offset: 0.4 },
-  { x: 19.7, y: 27.5, size: 1.4, low: 0.15, high: 0.6, duration: 4.6, offset: 2.1 },
-  { x: 29.3, y: 9.2, size: 1.7, low: 0.2, high: 0.75, duration: 2.8, offset: 1.3 },
-  { x: 10.7, y: 49.2, size: 1.5, low: 0.15, high: 0.65, duration: 5.2, offset: 3.0 },
-  { x: 26.3, y: 66.2, size: 2, low: 0.2, high: 0.8, duration: 3.9, offset: 0.9 },
-  { x: 15.3, y: 84.2, size: 1.3, low: 0.12, high: 0.55, duration: 4.3, offset: 2.6 },
-  { x: 33.0, y: 91.2, size: 1.6, low: 0.18, high: 0.7, duration: 3.1, offset: 1.7 },
-  { x: 67.3, y: 10.8, size: 1.5, low: 0.15, high: 0.65, duration: 4.1, offset: 2.4 },
-  { x: 78.7, y: 24.6, size: 2.1, low: 0.22, high: 0.85, duration: 3.6, offset: 0.2 },
-  { x: 91.3, y: 13.3, size: 1.3, low: 0.12, high: 0.5, duration: 5.0, offset: 3.4 },
-  { x: 71.0, y: 47.5, size: 1.4, low: 0.15, high: 0.6, duration: 2.9, offset: 1.1 },
-  { x: 87.3, y: 59.6, size: 1.9, low: 0.2, high: 0.8, duration: 4.4, offset: 2.8 },
-  { x: 74.3, y: 79.6, size: 1.5, low: 0.15, high: 0.65, duration: 3.3, offset: 0.6 },
-  { x: 93.7, y: 89.2, size: 1.3, low: 0.12, high: 0.55, duration: 4.8, offset: 1.9 },
-  { x: 22.3, y: 44.6, size: 6, low: 0.1, high: 0.95, duration: 6.5, offset: 1.5, spark: true },
-  { x: 83.0, y: 38.8, size: 7, low: 0.1, high: 1, duration: 7.8, offset: 4.2, spark: true },
-  { x: 66.3, y: 90.0, size: 5, low: 0.1, high: 0.85, duration: 5.9, offset: 3.1, spark: true },
+  // Sparks: the four-pointed ones that twinkle. Most of the field.
+  { x: 7, y: 12.1, size: 5, low: 0.18, high: 0.95, duration: 3.6, offset: 0.4, spark: true },
+  { x: 29.3, y: 9.2, size: 3.5, low: 0.15, high: 0.8, duration: 4.4, offset: 2.9, spark: true },
+  { x: 22.3, y: 44.6, size: 6.5, low: 0.15, high: 1, duration: 5.2, offset: 1.5, spark: true },
+  { x: 10.7, y: 62, size: 3.5, low: 0.15, high: 0.75, duration: 3.9, offset: 3.0, spark: true },
+  { x: 26.3, y: 74, size: 4.5, low: 0.18, high: 0.9, duration: 4.7, offset: 0.9, spark: true },
+  { x: 33, y: 91.2, size: 3.5, low: 0.15, high: 0.75, duration: 3.3, offset: 1.7, spark: true },
+  { x: 67.3, y: 10.8, size: 4, low: 0.15, high: 0.85, duration: 4.1, offset: 2.4, spark: true },
+  { x: 83, y: 30, size: 7, low: 0.15, high: 1, duration: 5.6, offset: 4.2, spark: true },
+  { x: 91.3, y: 13.3, size: 3.5, low: 0.15, high: 0.7, duration: 3.7, offset: 3.4, spark: true },
+  { x: 72, y: 52, size: 4, low: 0.15, high: 0.8, duration: 4.9, offset: 1.1, spark: true },
+  { x: 87.3, y: 66, size: 5, low: 0.18, high: 0.9, duration: 3.5, offset: 2.8, spark: true },
+  { x: 66.3, y: 90, size: 4.5, low: 0.15, high: 0.85, duration: 4.3, offset: 3.1, spark: true },
+  { x: 93.7, y: 89.2, size: 3.5, low: 0.15, high: 0.7, duration: 5.0, offset: 1.9, spark: true },
+  // Dots: a few faint ones for depth. They change brightness, barely size.
+  { x: 19.7, y: 27.5, size: 1.3, low: 0.15, high: 0.55, duration: 4.6, offset: 2.1 },
+  { x: 15.3, y: 84.2, size: 1.2, low: 0.12, high: 0.5, duration: 5.3, offset: 2.6 },
+  { x: 78.7, y: 44, size: 1.3, low: 0.15, high: 0.55, duration: 4.0, offset: 0.2 },
+  { x: 74.3, y: 79.6, size: 1.2, low: 0.12, high: 0.5, duration: 5.6, offset: 0.6 },
 ]
 
 // A four-pointed star one unit from centre to tip; each spark scales it.

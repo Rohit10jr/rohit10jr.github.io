@@ -132,6 +132,16 @@ launch. The home page still uses that version. Moving it over is one line —
 render `RocketScene` in `Hero` in place of `Rocket` — once the design on the
 workbench is settled.
 
+The workbench now shows five candidate drawings side by side — Classic (the
+current one), Dart, Bulb, Heavy and Lander — each launchable on its own patch
+of sky. They live in `src/components/rocketDesigns.tsx` and share one canvas
+and one set of class names, so `Rocket` takes any of them through its `design`
+prop. Choosing one for the home page is `<Rocket design="…" />` in `Hero`.
+
+The stars were retuned the same day: most are now four-pointed sparks, which
+are the ones that read as twinkling, and the few remaining dots change
+brightness without visibly growing.
+
 ## Better search
 
 Not now. `/search` works and is enough for three posts; this is what to build
