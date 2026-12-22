@@ -8,8 +8,12 @@ import { useInView } from '../hooks/useInView'
  * Every stroked element carries `pathLength="1"`, which normalises its length
  * regardless of the real geometry. That lets one CSS keyframe draw all of them
  * from `stroke-dashoffset: 1` to `0` without measuring anything in JS.
+ *
+ * `stars` draws the handful of dots that sit inside this drawing in the dark
+ * theme. They move with the rocket, so a caller that supplies its own sky
+ * behind the rocket (RocketScene) turns them off.
  */
-export function Rocket() {
+export function Rocket({ stars = true }: { stars?: boolean }) {
   // The float and exhaust loops run forever, so stop paying for them once the
   // hero has scrolled away.
   const { ref, inView } = useInView<HTMLButtonElement>()
@@ -53,14 +57,16 @@ export function Rocket() {
       >
         {/* Only shown in the dark theme, where the off-white ground that
             carries the drawing in light mode turns into night sky. */}
-        <g className="hero-stars">
-          <circle cx="26" cy="52" r="2.2" opacity="0.55" />
-          <circle cx="196" cy="88" r="1.6" opacity="0.4" />
-          <circle cx="204" cy="30" r="1.3" opacity="0.3" />
-          <circle cx="18" cy="148" r="1.5" opacity="0.35" />
-          <circle cx="188" cy="196" r="2" opacity="0.45" />
-          <circle cx="40" cy="292" r="1.4" opacity="0.3" />
-        </g>
+        {stars && (
+          <g className="hero-stars">
+            <circle cx="26" cy="52" r="2.2" opacity="0.55" />
+            <circle cx="196" cy="88" r="1.6" opacity="0.4" />
+            <circle cx="204" cy="30" r="1.3" opacity="0.3" />
+            <circle cx="18" cy="148" r="1.5" opacity="0.35" />
+            <circle cx="188" cy="196" r="2" opacity="0.45" />
+            <circle cx="40" cy="292" r="1.4" opacity="0.3" />
+          </g>
+        )}
 
         {/* Body and exhaust float together, or the nozzle drifts away from
             the flame at the top of each cycle. */}
