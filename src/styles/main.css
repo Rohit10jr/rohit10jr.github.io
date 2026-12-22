@@ -888,11 +888,11 @@ but flows inside a sentence: stays inline
     opacity: 0.9;
   }
   12% {
-    stroke-width: 5;
+    stroke-width: 4;
     opacity: 1;
   }
   58% {
-    stroke-width: 6.5;
+    stroke-width: 5;
     opacity: 1;
   }
   59%,
@@ -931,7 +931,7 @@ but flows inside a sentence: stays inline
 
 .hero-art:hover .rocket-exhaust,
 .hero-art:has(.rocket-wrap:focus-visible) .rocket-exhaust {
-  stroke-width: 3.6;
+  stroke-width: 2.8;
 }
 
 /* ---- Draw-in ----------------------------------------------------------
