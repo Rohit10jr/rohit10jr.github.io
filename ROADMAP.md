@@ -138,6 +138,13 @@ of sky. They live in `src/components/rocketDesigns.tsx` and share one canvas
 and one set of class names, so `Rocket` takes any of them through its `design`
 prop. Choosing one for the home page is `<Rocket design="…" />` in `Hero`.
 
+**Lander is the one chosen for the home page** (2026-12-22). It was widened
+first, because at its original width it read as a missile, and given three
+engine bells, a fairing joint, an interstage band and a larger window. Its
+landing legs fold up against the hull during a launch and come back down
+before it settles: each leg is a group rotated about its hinge, timed to
+happen while the rocket is still in frame.
+
 The stars were retuned the same day: most are now four-pointed sparks, which
 are the ones that read as twinkling, and the few remaining dots change
 brightness without visibly growing.
