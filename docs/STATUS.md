@@ -66,6 +66,53 @@ work would need anyway.
 2. **The CV** (`private/cv.html`, gitignored) reads as addressed to one
    employer, which is wrong for a page anyone with the passphrase can open.
 
+## Project list corrections
+
+Recorded 2026-12-22. Rohit will make these himself in `src/data/profile.ts`;
+they are listed so nothing is lost. Each was checked against the repository
+named, not recalled.
+
+1. **Rename Dataline to QueryN, and correct the card.** Two things on the live
+   card are wrong, checked against `agent-sql-schema` and
+   `data-agent-frontend`:
+   - `meta` says `FastAPI · React · SQL`. The backend is Django REST Framework
+     with LangGraph; there is no FastAPI. Something like
+     `Django REST · LangGraph · React` is accurate
+   - The description lists Snowflake. The supported sources are PostgreSQL,
+     MySQL, SQL Server, SQLite, CSV and Excel (`Connection` type choices in
+     `core/models.py`); Snowflake appears only in an error-message example
+   - The description covers one agent. There are two: one answers questions
+     about a connected database (inspects the schema, runs read-only SQL,
+     charts the result), the other designs a schema with its SQL and seed data
+     from a description
+   - The `url` can stay on `agent-sql-schema`, which is public. The comment
+     above the entry about the frontend living in `data-agent-frontend` is
+     still true until the two are merged
+   - When merging the two repositories, note the frontend's `package.json` is
+     still named `@nao/frontend`
+2. **Rename JobNext to JobNxt.** One `title` in `profile.ts`, and two mentions
+   in `ROADMAP.md` under **Now**.
+3. **Remove the RAG Fusion card.** Dropped for now. Its repository is private,
+   so this also clears one of the links that 404; take `ragfusion` out of the
+   visibility table in `ROADMAP.md` at the same time.
+4. **JitLink is not on the site.** If it is added: the repository is private,
+   so leave `url` off — `WorkList` renders a URL-less entry as a plain row. Its
+   README describes it as a bio page plus DM automation for Instagram creators,
+   on Django 5.2 and Django Ninja, PostgreSQL, Celery with Redis, and Meta's
+   Graph API, with a React and TypeScript dashboard.
+5. **In-progress badges.** As Rohit described them on 2026-12-22: OpenCRM,
+   JitLink and QueryN are done (UI updates still going on the first two, and
+   QueryN's two repositories still to merge); Job Application Agent and
+   NanoClaw are still in progress. On the site only Job Application Agent,
+   AI Business Consultant and RAG Fusion carry `placeholder: true`, so NanoClaw
+   shows no badge. Decide whether the badges should follow the real state or
+   come off.
+6. **The open-source list and the CV disagree.** The site lists Django,
+   Django REST Framework, Django-CRM, RAGFlow and Google's ADK docs. The CV
+   lists DjangoCRM, LangGraph, Django REST Framework and Google's ADK — no
+   Django or RAGFlow, and LangGraph instead. Settle which contributions are
+   merged and make both say the same.
+
 ## Plan: comprehension and cleanup
 
 Run the `react-codebase-walkthrough` skill: it starts the app, then works
