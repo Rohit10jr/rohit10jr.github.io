@@ -768,7 +768,8 @@ but flows inside a sentence: stays inline
    from the same constant its timer uses, so the two cannot drift apart. */
 
 .rocket-wrap[data-launching="true"] .rocket {
-  animation: rocket-liftoff var(--rocket-launch, 2.6s) cubic-bezier(0.4, 0, 0.2, 1);
+  /* Each keyframe sets its own easing; linear is only the fallback. */
+  animation: rocket-liftoff var(--rocket-launch, 2.6s) linear;
 }
 
 .rocket-wrap[data-launching="true"] .rocket-exhaust {
@@ -778,23 +779,26 @@ but flows inside a sentence: stays inline
 @keyframes rocket-liftoff {
   0% {
     transform: translateY(0);
+    animation-timing-function: ease-out;
   }
   12% {
     transform: translateY(14px);
-  }
-  /* A slow first rise, so the legs can be seen folding before the rocket is
-     gone. */
-  30% {
-    transform: translateY(-12%);
+    /* One long acceleration: barely moving at first, which is when the legs
+       fold, then away. A separate slow-rise keyframe made the rocket rise,
+       stall and take off a second time. */
+    animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0);
   }
   58% {
     transform: translateY(-260%);
+    /* Jump to the far side in a single step. Interpolating this move swept the
+       rocket back down through the frame for a frame or two, which read as a
+       second launch. */
+    animation-timing-function: step-end;
   }
   59% {
     transform: translateY(260%);
-  }
-  88% {
-    transform: translateY(-10px);
+    /* Arrive quickly and slow into place. */
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
   100% {
     transform: translateY(0);
@@ -835,19 +839,19 @@ but flows inside a sentence: stays inline
   animation: rocket-strut-stow var(--rocket-launch, 2.6s) ease-in-out;
 }
 
-/* Timed against rocket-liftoff. The legs fold between 10% and 30%, which is
-   the slow first rise, so the whole fold is seen before the rocket leaves. They
-   come back down while it is still dropping in, ahead of the 88% touchdown. */
+/* Timed against rocket-liftoff. The legs fold between 10% and 30%, while the
+   rocket is still barely moving, so the whole fold is seen before it leaves.
+   They come back down as it slows into place. */
 @keyframes rocket-leg-stow-left {
   0%,
   10% {
     transform: rotate(0deg);
   }
   30%,
-  68% {
+  62% {
     transform: rotate(136deg);
   }
-  85%,
+  82%,
   100% {
     transform: rotate(0deg);
   }
@@ -859,10 +863,10 @@ but flows inside a sentence: stays inline
     transform: rotate(0deg);
   }
   30%,
-  68% {
+  62% {
     transform: rotate(-136deg);
   }
-  85%,
+  82%,
   100% {
     transform: rotate(0deg);
   }
@@ -871,12 +875,12 @@ but flows inside a sentence: stays inline
 @keyframes rocket-strut-stow {
   0%,
   10%,
-  87%,
+  84%,
   100% {
     opacity: 1;
   }
   17%,
-  78% {
+  72% {
     opacity: 0;
   }
 }
@@ -2151,52 +2155,35 @@ a.work-row:hover .work-arrow {
   max-width: 46ch;
 }
 
-/* ---- Rocket workbench (/rocket) -------------------------------------------
-   The rocket on a stage with the sky as its own layer. The stage does the
-   clipping, so on launch the rocket leaves through the stars instead of
-   carrying them off, which is what happens to the dots drawn inside the hero
-   rocket's own SVG. */
+/* ---- Hero rocket stage -----------------------------------------------------
+   The rocket on a stage with the sky as its own layer behind it. The stage is
+   the hero's right-hand column, as tall as the hero itself, and it does the
+   clipping: on launch the rocket leaves through the stars instead of carrying
+   them off, and the flight cannot extend the page's scroll height. */
 
 .rocket-stage {
   position: relative;
   display: grid;
   place-items: center;
-  /* One screenful, like the hero, so the flight has sky to cross. */
-  min-height: calc(100svh - var(--header-height) - 56px - 120px);
-  overflow: clip;
-  color: var(--ink);
-}
-
-.rocket-stage .hero-art {
-  position: relative;
-  /* The stage clips now; clipping here too would cut the rocket off at its own
-     box and it would never be seen crossing the sky. */
-  overflow: visible;
-  /* The hero's lift to sit level with the headline has nothing to align to,
-     and neither has its left alignment on narrow screens. */
-  margin-bottom: 0;
-  justify-self: center;
-}
-
-/* On the home page the stage is the hero's right-hand column, as tall as the
-   hero itself, so the rocket has the whole column to leave through. */
-.hero-section .rocket-stage {
   align-self: stretch;
-  min-height: 0;
+  overflow: clip;
   /* Room for the crouch and the hover lift where the stage is only as tall as
      the rocket, which is the case on narrow screens. */
   overflow-clip-margin: 30px;
+  color: var(--ink);
 }
 
-.hero-section .rocket-stage .hero-art {
-  /* Keeps the drawing level with the headline, as before. */
-  margin-bottom: 40px;
-}
-
-/* On narrow screens the hero is one column and the rocket used to sit at its
-   left edge. It is centred now: the star layout keeps the middle of the stage
+/* On narrow screens the hero is one column and the rocket is centred in it
+   rather than at the left edge: the star layout keeps the middle of the stage
    clear for the unfilled hull, and a rocket parked at the side would sit on
    top of the stars instead. */
+.rocket-stage .hero-art {
+  position: relative;
+  justify-self: center;
+  /* The stage clips; clipping here too would cut the rocket off at its own box
+     and it would never be seen crossing the sky. */
+  overflow: visible;
+}
 
 .star-field {
   display: none;
@@ -2271,49 +2258,6 @@ a.work-row:hover .work-arrow {
     opacity: var(--star-low);
     transform: scale(0.45) rotate(90deg);
   }
-}
-
-/* The workbench lays the candidate rockets out side by side, each on a small
-   stage of its own so every one can be launched without leaving its card. */
-.rocket-gallery {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-}
-
-.rocket-card {
-  margin: 0;
-  display: grid;
-  gap: 12px;
-}
-
-.rocket-card .rocket-stage {
-  min-height: 400px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.rocket-card .hero-art {
-  width: min(100%, 150px);
-}
-
-.rocket-card figcaption {
-  display: grid;
-  gap: 2px;
-}
-
-.rocket-card-name {
-  font-family: var(--font-display);
-  font-weight: 600;
-}
-
-.rocket-card-note {
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.5;
 }
 
 .rocket-stage[data-animate="pause"] .star {

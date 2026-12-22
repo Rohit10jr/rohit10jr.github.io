@@ -44,7 +44,7 @@ export function Hero() {
         </p>
       </div>
 
-      <RocketScene design="lander" />
+      <RocketScene />
     </section>
   )
 }

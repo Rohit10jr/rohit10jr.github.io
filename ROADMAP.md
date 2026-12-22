@@ -117,41 +117,38 @@ other two worth having.
 ## Hero illustration
 
 Done. The hero carries an inline SVG rocket, animated with CSS
-`stroke-dashoffset` and static under `prefers-reduced-motion`, with a compact
-variant reused by the back-to-top button and the 404 page.
+`stroke-dashoffset` and static under `prefers-reduced-motion`.
 
-**The home page rocket is the Lander, on a star layer of its own**
-(2026-12-22). `Hero` renders `RocketScene`, which puts `StarField` behind the
-rocket as a separate layer, so in the dark theme the stars stay put while the
-rocket lifts on hover or flies off on launch. Before this they were dots inside
-the rocket's own SVG and left with it. Most stars are four-pointed sparks that
-twinkle, each on its own range, speed and starting point; a few faint dots
-change brightness only.
+**The rocket is the Lander, on a star layer of its own** (2026-12-22). `Hero`
+renders `RocketScene`, which puts `StarField` behind the rocket as a separate
+layer, so in the dark theme the stars stay put while the rocket lifts on hover
+or flies off on launch. Before this they were dots inside the rocket's own SVG
+and left with it. Most stars are four-pointed sparks that twinkle, each on its
+own range, speed and starting point; a few faint dots change brightness only.
 
-The Lander was widened before it was chosen, because at its first width it
-read as a missile. Its landing legs fold up against the hull during a launch
-and come back down before it settles: each leg is a group rotated about its
-hinge, timed to happen while the rocket is still in frame.
+The Lander is a booster with grid fins and landing legs. It was chosen from
+five candidates on a temporary `/rocket` workbench, which was removed along
+with the four unused drawings once the choice was made; they are in the git
+history before that removal if one is ever wanted back.
 
-A launch takes 2.6 seconds, up from 1.7, with a slow first rise during which
-the legs fold; at the old speed the fold was over before it could be seen. The
-length is one constant, `LAUNCH_MS` in `Rocket.tsx`, which the CSS reads as
-`--rocket-launch`. The Lander was also made taller the same day and now fills
-its canvas.
+**The launch, and two things not to reintroduce.** A launch takes 2.6 seconds;
+the length is one constant, `LAUNCH_MS` in `Rocket.tsx`, which the CSS reads as
+`--rocket-launch`. The legs fold up against the hull as it leaves and come back
+down as it settles: each leg is a group rotated about its hinge.
 
-On narrow screens the rocket is now centred rather than at the left edge. The
-star layout keeps the middle of the stage clear for the unfilled hull, so a
-rocket at the side would sit on top of the stars.
+- The climb is a single keyframe segment on one accelerating curve. An extra
+  "slow rise" keyframe in the middle made the rocket rise, stall and take off a
+  second time
+- The jump from above the stage to below it uses `step-end`. Interpolating it
+  swept the rocket back down through the frame for a frame or two, which read
+  as another launch
 
-**`/rocket` is the workbench.** Reached by URL and absent from the nav, it
-shows every candidate drawing side by side — Classic (the original), Dart,
-Bulb, Heavy and Lander — each launchable on its own patch of sky. They live in
-`src/components/rocketDesigns.tsx` and share one canvas and one set of class
-names, so `Rocket` takes any of them through its `design` prop. Changing the
-home page's rocket is the `design` on `RocketScene` in `Hero`.
+On narrow screens the rocket is centred rather than at the left edge. The star
+layout keeps the middle of the stage clear for the unfilled hull, so a rocket
+at the side would sit on top of the stars.
 
-The back-to-top button, the 404 page and the favicon-sized `RocketMark` still
-use the Classic silhouette.
+The back-to-top button and the 404 page use `RocketMark`, a compact rocket
+with the older, rounder silhouette.
 
 ## Better search
 
