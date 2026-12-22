@@ -5,31 +5,36 @@ priority, not a schedule.
 
 ## Now
 
-**Make the project links work.** The eight entries in `src/data/profile.ts` are
-the real projects. Three repositories are still private, so those cards link
-somewhere a visitor cannot follow. Checked against GitHub on 2026-12-19:
+Nothing is queued here. The last item, making the project links work, was
+settled on 2026-12-22 and is recorded below so it is not reopened.
+
+**Project links: an entry has a `url` only while its repository is public.**
+Private repositories leave it off and `WorkList` renders a plain row, because a
+card without a link is better than a link that 404s. Checked against GitHub on
+2026-12-22:
 
 | Visibility | Repositories |
 | --- | --- |
-| Public | `OpenCRM`, `NanoClaw`, `ai-business-consultant`, `agent-sql-schema` (Dataline), `AgentSEO` |
-| Private | `agent-auto-apply` (Job Application Agent), `ragfusion` (RAG Fusion), `jobnxt` (JobNext) |
+| Public, linked | `OpenCRM`, `NanoClaw`, `agent-sql-schema` (QueryN), `AgentSEO`, `ai-business-consultant` |
+| Private, no link | `JitLink`, `agent-auto-apply` (Job Application Agent), `jobnxt` (JobNxt) |
 
-Either make them public or drop the `url` on the ones staying private — a card
-without a link is better than a link that 404s. The broken links were accepted
-knowingly while the site was unreachable; it has been live since 2026-12-19, so
-the decision now has an audience.
+Each private entry carries its repository name in a comment in
+`src/data/profile.ts`; add the `url` back the day it is published.
+
+The list was also brought into line with the resume the same day: the first
+six entries are the resume's six, in the resume's order, and JobNxt and
+AI Business Consultant follow as site-only entries. Dataline was renamed
+QueryN and its card corrected — the backend is Django REST Framework with
+LangGraph, not FastAPI, and Snowflake is not a supported source. JitLink was
+added.
 
 `placeholder: true` is a separate question: it marks work still in progress,
-not repository visibility. Three entries carry it — Job Application Agent,
-AI Business Consultant and RAG Fusion — and they are **not** the same three
-that are private. Two entries disagree, and each suggests its own action:
+not repository visibility. Two entries carry it — Job Application Agent and
+AI Business Consultant. Drop it from each entry as that work lands.
 
-- **JobNext** is finished but private, so a working project has a broken link.
-  Nothing is gained by keeping it closed; publish it
-- **AI Business Consultant** is public but still in progress, which is fine —
-  the link works and the badge is honest
-
-Drop `placeholder: true` from each entry as that work lands.
+RAG Fusion has been commented out of the list since 2026-12-22: the project is
+on hold. The entry is still in `profile.ts`; uncomment it when the work is
+finished, and add its `url` only once `ragfusion` is public.
 
 ## Next: writing
 

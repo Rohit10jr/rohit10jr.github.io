@@ -29,13 +29,13 @@ export const profile = {
     headlineTail: 'that',
     headlineAccent: 'hold up.',
     summary:
-      'Software engineer, exploring and building full-stack products and agent systems to understand them.',
+      'Software engineer, exploring and building full-stack products and agent systems.',
     summaryLink: 'Say hello.',
   },
   sayHello: {
     lead: 'Say',
     accent: 'hello.',
-    availability: 'Open to full-stack and agent-related work.',
+    availability: 'Have something to build? Let’s build together.',
   },
   aboutImage: {
     src: '/assets/rohit-kedar.webp',
@@ -115,12 +115,12 @@ export function isExternalLink(href: string): boolean {
   return !href.startsWith('mailto:')
 }
 
-// Every entry links its repository, and some of those repositories are
-// private, so those links 404 for visitors until they are published. That is a
-// deliberate choice: the alternative was carrying the URLs in comments nobody
-// would remember to move.
+// An entry carries a `url` only while its repository is public. Private ones
+// leave it off, and WorkList then renders a plain row instead of a link that
+// would 404 for a visitor. The repository name is kept in a comment on those
+// entries so the link can be restored the day it is published.
 //
-// Private as of 2026-12-20: agent-auto-apply, ragfusion, jobnxt. That list is
+// Private as of 2026-12-22: JitLink, agent-auto-apply, jobnxt. That list is
 // dated because it has gone stale before — it lives on GitHub, not here, so
 // treat it as a snapshot rather than the truth. Re-check with
 // `gh repo view Rohit10jr/<name> --json visibility`, and whenever these links
@@ -130,6 +130,9 @@ export function isExternalLink(href: string): boolean {
 // whether the work is done, not whether the repository is visible. The field
 // is absent on the rest rather than set to false, and the two sets are not the
 // same entries.
+//
+// The first six are in the same order as the resume, so the two read as one
+// story. The entries after them appear on the site only.
 export const projects: Project[] = [
   {
     title: 'OpenCRM',
@@ -139,19 +142,49 @@ export const projects: Project[] = [
     url: 'https://github.com/Rohit10jr/OpenCRM',
   },
   {
-    title: 'Job Application Agent',
-    description:
-      'Agent that reads a profile, finds roles worth applying for, and handles the application on the user behalf.',
-    meta: 'Agents · Automation',
-    url: 'https://github.com/Rohit10jr/agent-auto-apply',
-    placeholder: true,
-  },
-  {
     title: 'NanoClaw',
     description:
       'Ultra-light agent framework with tool execution, memory, multi-channel chat and support for several LLM providers.',
     meta: 'Python · Agents · MCP',
     url: 'https://github.com/Rohit10jr/NanoClaw',
+  },
+  {
+    // Private: Rohit10jr/JitLink.
+    title: 'JitLink',
+    description:
+      'Bio link page and DM automation for Instagram creators: one page for all their links, and rules that reply automatically to comments, DMs, LIVE comments and story replies.',
+    meta: 'Django Ninja · Celery · React',
+  },
+  {
+    // Private: Rohit10jr/agent-auto-apply.
+    title: 'Job Application Agent',
+    description:
+      'Agent that reads a profile, finds roles worth applying for, and handles the application on the user’s behalf.',
+    meta: 'Agents · Automation',
+    placeholder: true,
+  },
+  {
+    // Points at the backend; the frontend lives in data-agent-frontend until
+    // the two are merged.
+    title: 'QueryN',
+    description:
+      'Two streaming agents over your data. One answers plain questions about a connected database by reading its schema, running read-only SQL and charting the result; the other designs a schema from a description. Connects to PostgreSQL, MySQL, SQL Server, SQLite, CSV and Excel.',
+    meta: 'Django REST · LangGraph · React',
+    url: 'https://github.com/Rohit10jr/agent-sql-schema',
+  },
+  {
+    title: 'AgentSEO',
+    description:
+      'Self-hostable tool that plans SEO content and drafts posts, built to deploy in one command.',
+    meta: 'Django · Redis · Docker',
+    url: 'https://github.com/Rohit10jr/AgentSEO',
+  },
+  {
+    // Private: Rohit10jr/jobnxt.
+    title: 'JobNxt',
+    description:
+      'Job platform pairing seekers and employers, with OTP auth, resume parsing and semantic matching over pgvector.',
+    meta: 'Django · pgvector · React',
   },
   {
     title: 'AI Business Consultant',
@@ -161,35 +194,15 @@ export const projects: Project[] = [
     url: 'https://github.com/Rohit10jr/ai-business-consultant',
     placeholder: true,
   },
-  {
-    title: 'RAG Fusion',
-    description:
-      'Retrieval pipeline built around deep document understanding, producing citation-backed answers across mixed formats.',
-    meta: 'Python · Embeddings · RAG',
-    url: 'https://github.com/Rohit10jr/ragfusion',
-    placeholder: true,
-  },
-  {
-    // Points at the backend; the frontend lives in data-agent-frontend until
-    // the two are merged.
-    title: 'Dataline',
-    description:
-      'Connects to CSV, Excel, SQLite, PostgreSQL, MySQL and Snowflake, turns plain questions into SQL, runs it, and charts the result.',
-    meta: 'FastAPI · React · SQL',
-    url: 'https://github.com/Rohit10jr/agent-sql-schema',
-  },
-  {
-    title: 'JobNext',
-    description:
-      'Job platform pairing seekers and employers, with OTP auth, resume parsing and semantic matching over pgvector.',
-    meta: 'Django · pgvector · React',
-    url: 'https://github.com/Rohit10jr/jobnxt',
-  },
-  {
-    title: 'AgentSEO',
-    description:
-      'Self-hostable tool that plans SEO content and drafts posts, built to deploy in one command.',
-    meta: 'Django · Redis · Docker',
-    url: 'https://github.com/Rohit10jr/AgentSEO',
-  },
+  // On hold since 2026-12-22, so it is commented out rather than deleted.
+  // Uncomment when the work is finished. The repository (ragfusion) was
+  // private when this was written, so add the `url` only once it is public.
+  // {
+  //   title: 'RAG Fusion',
+  //   description:
+  //     'Retrieval pipeline built around deep document understanding, producing citation-backed answers across mixed formats.',
+  //   meta: 'Python · Embeddings · RAG',
+  //   url: 'https://github.com/Rohit10jr/ragfusion',
+  //   placeholder: true,
+  // },
 ]
