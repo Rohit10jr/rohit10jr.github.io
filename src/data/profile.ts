@@ -107,6 +107,7 @@ export const openSource = {
     { name: 'Django-CRM', url: 'https://github.com/Django-CRM/Django-CRM' },
     { name: 'RAGFlow', url: 'https://github.com/infiniflow/ragflow' },
     { name: "Google's ADK docs", url: 'https://github.com/google/adk-docs' },
+    { name: 'LangGraph', url: 'https://github.com/langchain-ai/langgraph' },
     // The one entry whose pull request was still open when it was added
     // (2026-12-22), which is why the note under the list says "contributed to
     // and merged into" rather than "merged into" alone.
@@ -143,8 +144,8 @@ export const projects: Project[] = [
   {
     title: 'OpenCRM',
     description:
-      'Open-source CRM on Django REST Framework and SvelteKit. Multi-tenancy through PostgreSQL row-level security, JWT auth, and a REST surface across leads, accounts, opportunities and invoices.',
-    meta: 'Django REST · PostgreSQL · SvelteKit',
+      'Open-source CRM on Django REST Framework, with a React and TypeScript frontend. Multi-tenancy through PostgreSQL row-level security, JWT auth, and a REST surface across leads, accounts, opportunities and invoices.',
+    meta: 'Django REST · PostgreSQL · React',
     url: 'https://github.com/Rohit10jr/OpenCRM',
   },
   {
@@ -180,8 +181,8 @@ export const projects: Project[] = [
   {
     title: 'AgentSEO',
     description:
-      'Self-hostable tool that plans SEO content and drafts posts, built to deploy in one command.',
-    meta: 'Django · Redis · Docker',
+      'Self-hostable tool that plans SEO content and drafts posts, with a Stimulus frontend.',
+    meta: 'Django · Redis · Stimulus',
     url: 'https://github.com/Rohit10jr/AgentSEO',
   },
   {
