@@ -40,8 +40,8 @@ while its repository is public.
 
 ## Writing section
 
-Posts, tags, search and the RSS feed are switched off. Set `SHOW_WRITING` to
-`true` in `src/data/site.ts` to bring them back.
+Posts, tags, search and the RSS feed are switched off by default. Set
+`SHOW_WRITING` to `true` in `src/data/site.ts` to turn them on.
 
 ## Resume
 
@@ -69,10 +69,3 @@ Pushing to `master` builds and deploys through
 `.github/workflows/pages.yml`. In the repository's Pages settings the source
 must stay **GitHub Actions**, not "Deploy from a branch", or the site serves
 unbuilt files and shows a blank page.
-
-## Conventions
-
-- Commit messages follow Conventional Commits (`feat:`, `fix:`, `chore:`).
-- Commits carry the author's own name. No AI attribution or co-author lines.
-
-`ROADMAP.md` lists planned work.
