@@ -3,7 +3,8 @@ import type { ReactNode } from 'react'
 /**
  * The rocket drawings on the /rocket workbench, so one can be chosen for the
  * home page. Every design shares the same 220x340 canvas, is centred on
- * x = 110 and rests its nozzle near y = 260, so they are interchangeable
+ * x = 110 and rests its nozzle near y = 260 (the Lander, the tallest, fills
+ * the canvas from y = 4 and stands on feet at y = 276), so they are interchangeable
  * inside `Rocket` without touching its layout or its launch.
  *
  * The class names are what the animations hang off, not decoration:
@@ -176,9 +177,9 @@ export const ROCKET_DESIGNS: RocketDesign[] = [
     note: 'On the home page. Grid fins, and landing legs that fold away in flight.',
     exhaust: (
       <>
-        <path className="rocket-flame rocket-flame-1" pathLength="1" d="M94 264 C 91 280, 96 294, 93 308" />
-        <path className="rocket-flame rocket-flame-2" pathLength="1" d="M110 266 C 106 290, 114 314, 110 338" />
-        <path className="rocket-flame rocket-flame-3" pathLength="1" d="M126 264 C 129 280, 124 294, 127 308" />
+        <path className="rocket-flame rocket-flame-1" pathLength="1" d="M94 272 C 91 286, 96 298, 93 312" />
+        <path className="rocket-flame rocket-flame-2" pathLength="1" d="M110 274 C 106 296, 114 318, 110 340" />
+        <path className="rocket-flame rocket-flame-3" pathLength="1" d="M126 272 C 129 286, 124 298, 127 312" />
       </>
     ),
     body: (
@@ -191,39 +192,39 @@ export const ROCKET_DESIGNS: RocketDesign[] = [
             hinge coordinates here must match the transform-origin in
             main.css. */}
         <g className="rocket-strut">
-          <path className="rocket-draw rocket-fin" pathLength="1" d="M83 196 L50 266" strokeWidth="1.4" />
-          <path className="rocket-draw rocket-fin" pathLength="1" d="M137 196 L170 266" strokeWidth="1.4" />
+          <path className="rocket-draw rocket-fin" pathLength="1" d="M83 204 L50 276" strokeWidth="1.4" />
+          <path className="rocket-draw rocket-fin" pathLength="1" d="M137 204 L170 276" strokeWidth="1.4" />
         </g>
         <g className="rocket-leg rocket-leg-left">
-          <path className="rocket-draw rocket-fin" pathLength="1" d="M83 230 L50 266" />
+          <path className="rocket-draw rocket-fin" pathLength="1" d="M83 240 L50 276" />
           <g className="rocket-foot">
-            <path className="rocket-draw rocket-fin" pathLength="1" d="M41 266 L59 266" />
+            <path className="rocket-draw rocket-fin" pathLength="1" d="M41 276 L59 276" />
           </g>
         </g>
         <g className="rocket-leg rocket-leg-right">
-          <path className="rocket-draw rocket-fin" pathLength="1" d="M137 230 L170 266" />
+          <path className="rocket-draw rocket-fin" pathLength="1" d="M137 240 L170 276" />
           <g className="rocket-foot">
-            <path className="rocket-draw rocket-fin" pathLength="1" d="M161 266 L179 266" />
+            <path className="rocket-draw rocket-fin" pathLength="1" d="M161 276 L179 276" />
           </g>
         </g>
 
         <path
           className="rocket-draw rocket-hull"
           pathLength="1"
-          d="M110 14 C 126 30, 137 52, 137 78 L137 236 L83 236 L83 78 C 83 52, 94 30, 110 14 Z"
+          d="M110 4 C 126 22, 137 46, 137 74 L137 246 L83 246 L83 74 C 83 46, 94 22, 110 4 Z"
         />
 
         {/* Three engine bells, one under each plume. */}
-        <path className="rocket-draw rocket-skirt" pathLength="1" d="M89 236 L87 248 L101 248 L99 236" />
-        <path className="rocket-draw rocket-skirt" pathLength="1" d="M103 236 L101 251 L119 251 L117 236" />
-        <path className="rocket-draw rocket-skirt" pathLength="1" d="M121 236 L119 248 L133 248 L131 236" />
+        <path className="rocket-draw rocket-skirt" pathLength="1" d="M89 246 L87 258 L101 258 L99 246" />
+        <path className="rocket-draw rocket-skirt" pathLength="1" d="M103 246 L101 261 L119 261 L117 246" />
+        <path className="rocket-draw rocket-skirt" pathLength="1" d="M121 246 L119 258 L133 258 L131 246" />
 
-        <circle className="rocket-draw rocket-window" pathLength="1" cx="110" cy="54" r="10" />
+        <circle className="rocket-draw rocket-window" pathLength="1" cx="110" cy="48" r="10" />
         <circle
           className="rocket-draw rocket-window-inner"
           pathLength="1"
           cx="110"
-          cy="54"
+          cy="48"
           r="5.5"
           strokeWidth="1.4"
           opacity="0.5"
@@ -233,20 +234,20 @@ export const ROCKET_DESIGNS: RocketDesign[] = [
         <path
           className="rocket-draw rocket-window-inner"
           pathLength="1"
-          d="M83 90 L65 90 L65 104 L83 104 M74 90 L74 104"
+          d="M83 86 L65 86 L65 100 L83 100 M74 86 L74 100"
           strokeWidth="1.4"
         />
         <path
           className="rocket-draw rocket-window-inner"
           pathLength="1"
-          d="M137 90 L155 90 L155 104 L137 104 M146 90 L146 104"
+          d="M137 86 L155 86 L155 100 L137 100 M146 86 L146 100"
           strokeWidth="1.4"
         />
 
         {/* Fairing joint, the band between the two stages, and the engine bay. */}
-        <path className="rocket-draw rocket-seam" pathLength="1" d="M83 78 L137 78" strokeWidth="1.4" />
-        <path className="rocket-draw rocket-seam" pathLength="1" d="M83 146 L137 146 M83 154 L137 154" strokeWidth="1.4" />
-        <path className="rocket-draw rocket-seam" pathLength="1" d="M83 214 L137 214" strokeWidth="1.4" />
+        <path className="rocket-draw rocket-seam" pathLength="1" d="M83 74 L137 74" strokeWidth="1.4" />
+        <path className="rocket-draw rocket-seam" pathLength="1" d="M83 148 L137 148 M83 156 L137 156" strokeWidth="1.4" />
+        <path className="rocket-draw rocket-seam" pathLength="1" d="M83 224 L137 224" strokeWidth="1.4" />
       </>
     ),
   },

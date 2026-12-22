@@ -88,9 +88,12 @@
 
 :root {
   color-scheme: light;
-  --bg: #faf9f6;
-  --surface: #ffffff;
-  --surface-soft: #f2f1ec;
+  /* Warmer and one step down from the first palette (#faf9f6 / #ffffff /
+     #f2f1ec): the page no longer glares, cards lift off it without reading as
+     stark white, and the recess stays visibly below the page. */
+  --bg: #f6f4ee;
+  --surface: #fffdf9;
+  --surface-soft: #ece9e0;
   --ink: #1e1e1e;
   --muted: #6c6c6c;
   --line: #e6e3dc;
@@ -760,14 +763,16 @@ but flows inside a sentence: stays inline
 /* ---- Launch --------------------------------------------------------------
    Crouch, climb out of frame, then drop back in and settle. The travel is in
    percentages of the rocket's own box so it scales with the artwork, and the
-   hero clips it so the flight cannot extend the page's scroll height. */
+   hero clips it so the flight cannot extend the page's scroll height.
+   The length of the flight comes from --rocket-launch, which Rocket.tsx sets
+   from the same constant its timer uses, so the two cannot drift apart. */
 
 .rocket-wrap[data-launching="true"] .rocket {
-  animation: rocket-liftoff 1.7s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: rocket-liftoff var(--rocket-launch, 2.6s) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .rocket-wrap[data-launching="true"] .rocket-exhaust {
-  animation: rocket-burn 1.7s ease-out;
+  animation: rocket-burn var(--rocket-launch, 2.6s) ease-out;
 }
 
 @keyframes rocket-liftoff {
@@ -777,13 +782,18 @@ but flows inside a sentence: stays inline
   12% {
     transform: translateY(14px);
   }
-  46% {
+  /* A slow first rise, so the legs can be seen folding before the rocket is
+     gone. */
+  30% {
+    transform: translateY(-12%);
+  }
+  58% {
     transform: translateY(-260%);
   }
-  47% {
+  59% {
     transform: translateY(260%);
   }
-  86% {
+  88% {
     transform: translateY(-10px);
   }
   100% {
@@ -803,42 +813,41 @@ but flows inside a sentence: stays inline
 }
 
 .rocket-leg-left {
-  transform-origin: 83px 230px;
+  transform-origin: 83px 240px;
 }
 
 .rocket-leg-right {
-  transform-origin: 137px 230px;
+  transform-origin: 137px 240px;
 }
 
 .rocket-wrap[data-launching="true"] .rocket-leg-left {
-  animation: rocket-leg-stow-left 1.7s ease-in-out;
+  animation: rocket-leg-stow-left var(--rocket-launch, 2.6s) ease-in-out;
 }
 
 .rocket-wrap[data-launching="true"] .rocket-leg-right {
-  animation: rocket-leg-stow-right 1.7s ease-in-out;
+  animation: rocket-leg-stow-right var(--rocket-launch, 2.6s) ease-in-out;
 }
 
 /* The foot pad swings up with its leg, where it would stick out from the hull
    as a stray tick, so it fades with the strut. */
 .rocket-wrap[data-launching="true"] .rocket-foot,
 .rocket-wrap[data-launching="true"] .rocket-strut {
-  animation: rocket-strut-stow 1.7s ease-in-out;
+  animation: rocket-strut-stow var(--rocket-launch, 2.6s) ease-in-out;
 }
 
-/* Timed against rocket-liftoff. The rocket is out of frame from about 30% to
-   60% of the flight, so the fold has to happen during the crouch and the first
-   moment of the climb to be seen at all, and the legs come back down while the
-   rocket is still dropping in, ahead of the 86% touchdown. */
+/* Timed against rocket-liftoff. The legs fold between 10% and 30%, which is
+   the slow first rise, so the whole fold is seen before the rocket leaves. They
+   come back down while it is still dropping in, ahead of the 88% touchdown. */
 @keyframes rocket-leg-stow-left {
   0%,
-  2% {
+  10% {
     transform: rotate(0deg);
   }
-  15%,
-  62% {
+  30%,
+  68% {
     transform: rotate(136deg);
   }
-  80%,
+  85%,
   100% {
     transform: rotate(0deg);
   }
@@ -846,14 +855,14 @@ but flows inside a sentence: stays inline
 
 @keyframes rocket-leg-stow-right {
   0%,
-  2% {
+  10% {
     transform: rotate(0deg);
   }
-  15%,
-  62% {
+  30%,
+  68% {
     transform: rotate(-136deg);
   }
-  80%,
+  85%,
   100% {
     transform: rotate(0deg);
   }
@@ -861,13 +870,13 @@ but flows inside a sentence: stays inline
 
 @keyframes rocket-strut-stow {
   0%,
-  2%,
-  80%,
+  10%,
+  87%,
   100% {
     opacity: 1;
   }
-  7%,
-  72% {
+  17%,
+  78% {
     opacity: 0;
   }
 }
@@ -882,12 +891,12 @@ but flows inside a sentence: stays inline
     stroke-width: 4;
     opacity: 1;
   }
-  46% {
+  58% {
     stroke-width: 5;
     opacity: 1;
   }
-  47%,
-  70% {
+  59%,
+  76% {
     opacity: 0;
   }
 }

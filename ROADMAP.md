@@ -133,6 +133,12 @@ read as a missile. Its landing legs fold up against the hull during a launch
 and come back down before it settles: each leg is a group rotated about its
 hinge, timed to happen while the rocket is still in frame.
 
+A launch takes 2.6 seconds, up from 1.7, with a slow first rise during which
+the legs fold; at the old speed the fold was over before it could be seen. The
+length is one constant, `LAUNCH_MS` in `Rocket.tsx`, which the CSS reads as
+`--rocket-launch`. The Lander was also made taller the same day and now fills
+its canvas.
+
 On narrow screens the rocket is now centred rather than at the left edge. The
 star layout keeps the middle of the stage clear for the unfilled hull, so a
 rocket at the side would sit on top of the stars.

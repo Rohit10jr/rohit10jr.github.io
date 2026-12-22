@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { useInView } from '../hooks/useInView'
 import { rocketDesign, type RocketDesignId } from './rocketDesigns'
 
@@ -10,6 +10,10 @@ import { rocketDesign, type RocketDesignId } from './rocketDesigns'
  * regardless of the real geometry. That lets one CSS keyframe draw all of them
  * from `stroke-dashoffset: 1` to `0` without measuring anything in JS.
  */
+// How long one launch takes. The CSS animations read it as --rocket-launch
+// and the timer below clears the launching state after the same interval.
+const LAUNCH_MS = 2600
+
 type RocketProps = {
   /** Which drawing to show. The artwork lives in rocketDesigns.tsx. */
   design?: RocketDesignId
@@ -35,7 +39,7 @@ export function Rocket({ design = 'classic' }: RocketProps) {
     }
 
     setLaunching(true)
-    window.setTimeout(() => setLaunching(false), 1700)
+    window.setTimeout(() => setLaunching(false), LAUNCH_MS)
   }
 
   return (
@@ -47,6 +51,7 @@ export function Rocket({ design = 'classic' }: RocketProps) {
       aria-label="Launch the rocket"
       data-animate={inView ? 'run' : 'pause'}
       data-launching={launching ? 'true' : 'false'}
+      style={{ '--rocket-launch': `${LAUNCH_MS}ms` } as CSSProperties}
     >
       <svg
         className="rocket"
