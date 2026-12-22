@@ -13,6 +13,7 @@ import { SearchPage } from './pages/SearchPage'
 import { TagPage } from './pages/TagPage'
 import { TagsPage } from './pages/TagsPage'
 import { ResumePage } from './pages/ResumePage'
+import { RocketPage } from './pages/RocketPage'
 import {
   normalizeRoute,
   postSlug,
@@ -120,6 +121,7 @@ export function App() {
         {route === '/search' && <SearchPage onNavigate={navigate} />}
         {tagSlugged && <TagPage slug={tagSlugged} onNavigate={navigate} />}
         {slug && <PostPage slug={slug} onNavigate={navigate} />}
+        {route === '/rocket' && <RocketPage />}
         {route === '/404' && <NotFoundPage onNavigate={navigate} />}
       </main>
       <Footer socialLinks={profile.socialLinks} />

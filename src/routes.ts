@@ -7,6 +7,7 @@ export type RoutePath =
   | '/posts'
   | '/tags'
   | '/search'
+  | '/rocket'
   | '/404'
   | `/posts/${string}`
   | `/tags/${string}`
@@ -42,6 +43,8 @@ const TITLES: Record<string, string> = {
   '/posts': `Posts — ${SITE.name}`,
   '/tags': `Tags — ${SITE.name}`,
   '/search': `Search — ${SITE.name}`,
+  // Not in routeItems: a workbench reached by URL, not a nav destination.
+  '/rocket': `Rocket — ${SITE.name}`,
   '/404': `Not found — ${SITE.name}`,
 }
 

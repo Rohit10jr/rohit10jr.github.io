@@ -120,6 +120,18 @@ Done. The hero carries an inline SVG rocket, animated with CSS
 `stroke-dashoffset` and static under `prefers-reduced-motion`, with a compact
 variant reused by the back-to-top button and the 404 page.
 
+**In progress, on a workbench.** `/rocket` shows the rocket alone, reached by
+URL and absent from the nav, so the drawing can be changed away from the home
+page. Added 2026-12-22 with the first change made there: the dark-theme stars
+are a separate layer behind the rocket (`StarField`, composed in
+`RocketScene`) and twinkle, each on its own range, speed and starting point.
+
+The reason for the separate layer: on the home page the stars are dots inside
+the rocket's own SVG, so they lift with it on hover and leave with it on
+launch. The home page still uses that version. Moving it over is one line —
+render `RocketScene` in `Hero` in place of `Rocket` — once the design on the
+workbench is settled.
+
 ## Better search
 
 Not now. `/search` works and is enough for three posts; this is what to build
